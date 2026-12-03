@@ -1,5 +1,9 @@
 # bohnanza-agents
 
+## Game logs
+
+The [Google Drive folder](https://drive.google.com/drive/folders/1AJ2U3o9BzUYW2niWaxrUYlPZV-k-TE64?usp=sharing) contains the full JSONL event logs: one record per game event, including turn markers, agent decisions, trade events, and state changes. The repo keeps the compact 100-game Agent1 vs Agent2 summary at `results/agent1-vs-agent2.json`; the corresponding raw JSONL log is in Drive, not in the repo.
+
 ## Capture game events
 
 JSON event logging is opt-in. Configure it before game actions; each emitted
