@@ -146,6 +146,10 @@ class RetryableLLMError(RuntimeError):
     """A transient provider error that the wrapper may retry."""
 
 
+class LLMQuotaError(RuntimeError):
+    """The provider rejected the request because its quota is exhausted."""
+
+
 class CompatibleHTTPTransport:
     """HTTP adapter for providers exposing an OpenAI-compatible chat API.
 
@@ -190,9 +194,23 @@ class CompatibleHTTPTransport:
             with urlopen(request, timeout=timeout_seconds) as response:
                 body = json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
+            error_body = exc.read().decode("utf-8", "replace")
+            message, status, details = _provider_error(error_body)
+            safe_message = message.replace(self._api_key, "[redacted]")[:600]
+            diagnostic = f"HTTP {exc.code}"
+            if safe_message:
+                diagnostic += f": {safe_message}"
+
+            if exc.code == 429 and _quota_is_exhausted(status, details, message):
+                raise LLMQuotaError(
+                    f"Provider quota is exhausted ({diagnostic}). Check the "
+                    "provider's quota and billing settings."
+                ) from exc
             if exc.code in {408, 409, 429, 500, 502, 503, 504}:
-                raise RetryableLLMError(f"HTTP {exc.code}") from exc
-            raise RuntimeError(f"LLM provider returned HTTP {exc.code}") from exc
+                raise RetryableLLMError(diagnostic) from exc
+            raise RuntimeError(
+                f"LLM provider returned {diagnostic}"
+            ) from exc
         except (URLError, TimeoutError, socket.timeout) as exc:
             raise RetryableLLMError(type(exc).__name__) from exc
 
@@ -208,6 +226,37 @@ class CompatibleHTTPTransport:
             input_tokens=int(usage.get("prompt_tokens", 0)),
             output_tokens=int(usage.get("completion_tokens", 0)),
         )
+
+
+def _provider_error(body: str) -> tuple[str, str, str]:
+    """Extract safe diagnostic fields from common OpenAI and Google errors."""
+    try:
+        payload = json.loads(body)
+    except (json.JSONDecodeError, TypeError):
+        return "", "", ""
+    if isinstance(payload, list) and payload:
+        payload = payload[0]
+    if not isinstance(payload, dict):
+        return "", "", ""
+    error = payload.get("error", payload)
+    if not isinstance(error, dict):
+        return "", "", ""
+    message = str(error.get("message", ""))
+    status = str(error.get("status", error.get("code", "")))
+    details = json.dumps(error.get("details", ""), ensure_ascii=True)
+    return message, status, details
+
+
+def _quota_is_exhausted(status: str, details: str, message: str) -> bool:
+    """Distinguish a hard quota limit from a retryable rate-limit response."""
+    combined = f"{status} {details} {message}".lower()
+    return (
+        "insufficient_quota" in combined
+        or "requests per day limit exceeded" in combined
+        or "per day limit exceeded" in combined
+        or "daily limit exceeded" in combined
+        or "daily quota exceeded" in combined
+    )
 
 
 class LLMClient:
@@ -261,7 +310,7 @@ class LLMClient:
                     self.failed_calls += 1
                     log_event("llm.failed", model=self.config.model,
                               attempts=attempts, latency_seconds=latency,
-                              error=type(exc).__name__)
+                              error=type(exc).__name__, detail=str(exc))
                     raise
                 delay = self.config.retry_backoff_seconds * (2 ** (attempts - 1))
                 self._sleep(delay)
@@ -270,7 +319,7 @@ class LLMClient:
                 self.failed_calls += 1
                 log_event("llm.failed", model=self.config.model,
                           attempts=attempts, latency_seconds=latency,
-                          error=type(exc).__name__)
+                          error=type(exc).__name__, detail=str(exc))
                 raise
 
         latency = time.monotonic() - start

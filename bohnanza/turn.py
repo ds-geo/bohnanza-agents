@@ -33,7 +33,15 @@ class TurnPhase(Enum):
 class Turn:
     """One player's turn, advanced one phase at a time."""
 
-    def __init__(self, players: Sequence[Player], deck: Deck, active_index: int) -> None:
+    def __init__(
+        self,
+        players: Sequence[Player],
+        deck: Deck,
+        active_index: int,
+        *,
+        negotiation_history: list[dict[str, object]] | None = None,
+        turn_number: int | None = None,
+    ) -> None:
         if not players:
             raise ValueError("A turn requires at least one player")
         if not 0 <= active_index < len(players):
@@ -42,11 +50,13 @@ class Turn:
         self.players = list(players)
         self.deck = deck
         self.active_index = active_index
+        self.turn_number = turn_number
         self.phase = TurnPhase.PLANT
         self.face_up: list[str] = []
         self.pending: dict[int, list[str]] = {
             index: [] for index in range(len(self.players))
         }
+        self.negotiation_history = negotiation_history if negotiation_history is not None else []
         self.plants_this_phase = 0
         self._started_with_empty_hand = not self.active_player.hand
 
@@ -85,6 +95,48 @@ class Turn:
         return list(self.face_up)
 
     # Phase 2: trade and donate.
+
+    def add_negotiation_message(
+        self,
+        speaker_index: int,
+        message: str,
+        *,
+        target_index: int | None = None,
+        kind: str = "statement",
+        source: str = "llm",
+        policy: str | None = None,
+        offer: dict[str, object] | None = None,
+    ) -> dict[str, object]:
+        """Publish a short message to the shared transcript for this trade phase."""
+        self._require_phase(TurnPhase.DRAW_TRADE)
+        if not 0 <= speaker_index < len(self.players):
+            raise IndexError(f"No player at index {speaker_index}")
+        if target_index is not None and not 0 <= target_index < len(self.players):
+            raise IndexError(f"No player at index {target_index}")
+        if not isinstance(message, str) or not message.strip():
+            raise ValueError("A negotiation message cannot be empty")
+        clean_message = message.strip()
+        if len(clean_message) > 500:
+            raise ValueError("A negotiation message cannot exceed 500 characters")
+
+        entry: dict[str, object] = {
+            "message_id": len(self.negotiation_history) + 1,
+            "turn_number": self.turn_number,
+            "speaker": self.players[speaker_index].name,
+            "speaker_index": speaker_index,
+            "target": self.players[target_index].name if target_index is not None else None,
+            "target_index": target_index,
+            "kind": kind,
+            "source": source,
+            "policy": policy,
+            "visibility": "public",
+            "message": clean_message,
+        }
+        if offer is not None:
+            entry["offer"] = offer
+        self.negotiation_history.append(entry)
+        log_event("negotiation.message", **entry)
+        return entry
 
     def transfer(
         self,

@@ -11,6 +11,7 @@ from .llm import (
     LLMResponse,
     LLMTransport,
     CompatibleHTTPTransport,
+    LLMQuotaError,
     RetryableLLMError,
 )
 from .llm_agent import (
@@ -56,6 +57,7 @@ __all__ = [
     "LLMResponse",
     "LLMTransport",
     "CompatibleHTTPTransport",
+    "LLMQuotaError",
     "Player",
     "PolicyNegotiationAgent",
     "RuleBasedAgent",

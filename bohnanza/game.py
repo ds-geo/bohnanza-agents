@@ -65,6 +65,7 @@ class Game:
         self.turn: Turn | None = None
         self.total_turns = 0
         self.is_over = False
+        self.negotiation_history: list[dict[str, object]] = []
 
         # Deal initial hands (5 cards per player)
         for player in self.players:
@@ -96,6 +97,8 @@ class Game:
             players=self.players,
             deck=self.deck,
             active_index=self.active_index,
+            negotiation_history=self.negotiation_history,
+            turn_number=self.total_turns + 1,
         )
         return self.turn
 

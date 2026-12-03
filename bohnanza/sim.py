@@ -12,6 +12,7 @@ from .events import log_event
 from .game import Game, GameConfig, GameResult
 from .llm_agent import Agent3, Agent4
 from .trade import TradeValidator
+from .turn import Turn
 
 
 AGENT_TYPES: dict[str, type[Agent]] = {
@@ -20,6 +21,18 @@ AGENT_TYPES: dict[str, type[Agent]] = {
     "Agent3": Agent3,
     "Agent4": Agent4,
 }
+
+
+def _template_offer_message(offer, turn: Turn) -> str:
+    source = turn.face_up if offer.proposer_face_up else turn.players[offer.proposer].hand
+    offered = [source[index] for index in offer.proposer_gives]
+    requested = [
+        turn.players[offer.responder].hand[index]
+        for index in offer.responder_gives
+    ]
+    give_text = ", ".join(offered) or "no cards"
+    take_text = ", ".join(requested) or "no cards"
+    return f"I can offer {give_text} in exchange for {take_text}. Would that work for you?"
 
 
 @dataclass
@@ -73,12 +86,56 @@ def play_game(agent_names: Sequence[str], *, seed: int | None = None) -> GameRes
             validator = TradeValidator(turn.players, turn.active_index, len(turn.face_up))
             valid, reason = validator.validate(offer)
             responder = agents[responder_index]
-            accepted = valid and responder.respond(turn, offer)
-            proposer_source = turn.face_up if offer.proposer_face_up else player.hand
-            offered_beans = [proposer_source[i] for i in offer.proposer_gives if i < len(proposer_source)]
-            requested_beans = [turn.players[responder_index].hand[i]
-                               for i in offer.responder_gives
-                               if i < len(turn.players[responder_index].hand)]
+            proposer_source = (
+                turn.face_up if offer.proposer_face_up
+                else turn.players[offer.proposer].hand
+                if 0 <= offer.proposer < len(turn.players)
+                else []
+            )
+            offered_beans = [
+                proposer_source[i] for i in offer.proposer_gives
+                if 0 <= i < len(proposer_source)
+            ]
+            responder_hand = turn.players[responder_index].hand
+            requested_beans = [
+                responder_hand[i] for i in offer.responder_gives
+                if 0 <= i < len(responder_hand)
+            ]
+            accepted = False
+            if valid:
+                if not offer.message:
+                    offer.message = _template_offer_message(offer, turn)
+                    turn.add_negotiation_message(
+                        offer.proposer,
+                        offer.message,
+                        target_index=offer.responder,
+                        kind="offer",
+                        source="template",
+                        policy=agent_names[offer.proposer],
+                        offer={
+                            "proposer_source": "face_up" if offer.proposer_face_up else "hand",
+                            "offered_indices": list(offer.proposer_gives),
+                            "requested_indices": list(offer.responder_gives),
+                        },
+                    )
+                accepted = responder.respond(turn, offer)
+                if offer.response_message is None:
+                    offer.response_message = (
+                        "I accept this offer." if accepted
+                        else "I decline this offer."
+                    )
+                    turn.add_negotiation_message(
+                        offer.responder,
+                        offer.response_message,
+                        target_index=offer.proposer,
+                        kind="acceptance" if accepted else "rejection",
+                        source="template",
+                        policy=agent_names[offer.responder],
+                        offer={
+                            "offered_cards": offered_beans,
+                            "requested_cards": requested_beans,
+                        },
+                    )
             log_event(
                 "trade.responded",
                 proposer=player.name,
@@ -87,6 +144,9 @@ def play_game(agent_names: Sequence[str], *, seed: int | None = None) -> GameRes
                 responder_gives=offer.responder_gives,
                 offered_beans=offered_beans,
                 requested_beans=requested_beans,
+                proposer_source="face_up" if offer.proposer_face_up else "hand",
+                proposer_message=offer.message,
+                responder_message=offer.response_message,
                 valid=valid,
                 validation_error=reason,
                 accepted=bool(accepted),

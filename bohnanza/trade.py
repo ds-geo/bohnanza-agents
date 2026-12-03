@@ -47,6 +47,12 @@ class TradeOffer:
     counter_to: TradeOffer | None = None
     """If this is a counter-offer, the original offer it counters."""
 
+    message: str | None = None
+    """Public natural-language message attached to this offer, if any."""
+
+    response_message: str | None = None
+    """Public natural-language response attached to this offer, if any."""
+
     def __post_init__(self) -> None:
         if self.proposer == self.responder:
             raise ValueError("A trade must be between different players")
@@ -68,6 +74,7 @@ class TradeOffer:
             responder_gives=self.responder_gives,
             proposer_face_up=self.proposer_face_up,
             counter=self.counter_to is not None,
+            message=self.message,
         )
 
     def is_empty(self) -> bool:
@@ -114,6 +121,8 @@ class TradeOffer:
             responder_gives=self.responder_gives,
             proposer_face_up=self.proposer_face_up,
             status=self.status.value,
+            message=self.message,
+            response_message=self.response_message,
         )
 
 
