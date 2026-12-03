@@ -45,18 +45,26 @@ class BatchSummary:
     results: list[dict]
 
 
-def play_game(agent_names: Sequence[str], *, seed: int | None = None) -> GameResult:
-    """Play one complete game using named built-in policies."""
+def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) -> GameResult:
+    """Play one complete game using named built-in policies or agent instances."""
     if len(agent_names) < 2:
         raise ValueError("A matchup needs at least two agents")
-    try:
-        agents = [AGENT_TYPES[name]() for name in agent_names]
-    except KeyError as exc:
-        raise ValueError(f"Unknown agent: {exc.args[0]}") from exc
+    agents: list[Agent] = []
+    labels: list[str] = []
+    for entry in agent_names:
+        if isinstance(entry, str):
+            try:
+                agents.append(AGENT_TYPES[entry]())
+            except KeyError as exc:
+                raise ValueError(f"Unknown agent: {exc.args[0]}") from exc
+            labels.append(entry)
+        else:
+            agents.append(entry)
+            labels.append(type(entry).__name__)
 
-    player_names = [f"{name}#{index + 1}" for index, name in enumerate(agent_names)]
+    player_names = [f"{name}#{index + 1}" for index, name in enumerate(labels)]
     game = Game(GameConfig(player_names=player_names, seed=seed))
-    log_event("game.started", players=player_names, policies=list(agent_names), seed=seed)
+    log_event("game.started", players=player_names, policies=labels, seed=seed)
     while not game.is_over:
         turn = game.start_turn()
         player = turn.active_player
@@ -188,8 +196,8 @@ def play_game(agent_names: Sequence[str], *, seed: int | None = None) -> GameRes
 
     result = game.finalize()
     result.final_scores = {policy: result.final_scores[player]
-                           for policy, player in zip(agent_names, player_names)}
-    result.winner = agent_names[player_names.index(result.winner)]
+                           for policy, player in zip(labels, player_names)}
+    result.winner = labels[player_names.index(result.winner)]
     log_event("game.finished", winner=result.winner, scores=result.final_scores,
               total_turns=result.total_turns, deck_exhaustions=result.deck_exhaustions)
     return result
