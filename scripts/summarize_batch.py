@@ -65,7 +65,16 @@ def _summarize_behavior(indexed_events: list[tuple[int, dict]]) -> dict:
     action_patterns: dict[str, Counter[str]] = defaultdict(Counter)
     decisions_by_player: Counter[str] = Counter()
     player_action_patterns: dict[str, Counter[str]] = defaultdict(Counter)
+    policy_decisions: dict[str, dict[str, Counter[str]]] = defaultdict(
+        lambda: {"decisions": Counter(), "reason_codes": Counter()}
+    )
     for event in events:
+        if event.get("event") == "agent.decision":
+            policy = str(event.get("policy", "unknown"))
+            decision = str(event.get("decision", "unknown"))
+            reason = str(event.get("reason_code", "unspecified"))
+            policy_decisions[policy]["decisions"][decision] += 1
+            policy_decisions[policy]["reason_codes"][f"{decision}:{reason}"] += 1
         if event.get("event") != "llm.decision":
             continue
         decision = str(event.get("decision", "unknown"))
@@ -226,6 +235,13 @@ def _summarize_behavior(indexed_events: list[tuple[int, dict]]) -> dict:
     }
     return {
         "llm": llm_summary,
+        "policy_decisions": {
+            policy: {
+                "decisions": dict(sorted(counts["decisions"].items())),
+                "reason_codes": dict(sorted(counts["reason_codes"].items())),
+            }
+            for policy, counts in sorted(policy_decisions.items())
+        },
         "trading": trade_summary,
         "dialogue": dialogue_summary,
     }

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import Iterable
 
 from .cards import Deck, coins_for
-from .events import log_event
+from .events import clear_event_context, log_event, set_event_context
 from .player import Player
 from .turn import Turn, TurnPhase
 
@@ -93,6 +93,17 @@ class Game:
         if self.is_over:
             raise RuntimeError("Cannot start a turn after the game has ended")
 
+        clear_event_context()
+        set_event_context(
+            turn_number=self.total_turns + 1,
+            active_player=self.players[self.active_index].name,
+        )
+        log_event(
+            "turn.started",
+            active_index=self.active_index,
+            hand=list(self.players[self.active_index].hand),
+        )
+
         self.turn = Turn(
             players=self.players,
             deck=self.deck,
@@ -113,6 +124,7 @@ class Game:
         self.total_turns += 1
         self.active_index = (self.active_index + 1) % len(self.players)
         self.turn = None
+        clear_event_context()
 
         # Check for game end
         if self.deck.times_exhausted >= self.config.max_deck_exhaustions:

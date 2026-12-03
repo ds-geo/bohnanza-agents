@@ -50,26 +50,54 @@ recent messages. Rule-based agents use labeled message templates. Use
 transcript with structured actions and game-state snapshots; it does not include
 prompts, raw model replies, or API keys.
 
-### Run one Agent3 vs Agent2 game
+Every event during a turn carries its `turn_number` and `active_player`, and a
+`turn.started` event marks the beginning of each turn. Agent1 and Agent2 emit
+`agent.decision` events for planting, harvesting, proposing, and responding.
+These include the selected action and a stable `reason_code`, plus relevant
+inputs such as candidate fields, bean types, or before/after hand urgency. The
+result JSON aggregates these as `behavior.policy_decisions`, grouped by policy,
+decision type, and reason code. This makes it possible to compare rule-policy
+choices without inferring every choice from state changes alone.
 
-From the repository root, make sure `.env` contains a working provider key,
-model, and API base URL (see [LLM client setup](#llm-client-setup)), then run:
+### Run and log a game
+
+From the repository root, run one game between any two built-in agents. This
+example runs Agent1 vs Agent2:
+
+```sh
+python scripts/summarize_batch.py --agents Agent1 Agent2 --games 1 --seed 43 \
+  --output results/agent1-vs-agent2.json
+```
+
+Change the `--agents` names and output filename for another matchup. For example,
+these commands run Agent3 vs Agent2 or Agent4 vs Agent2:
 
 ```sh
 python scripts/summarize_batch.py --agents Agent3 Agent2 --games 1 --seed 43 \
   --output results/agent3-vs-agent2.json
+python scripts/summarize_batch.py --agents Agent4 Agent2 --games 1 --seed 43 \
+  --output results/agent4-vs-agent2.json
 ```
 
-This writes the per-game result and behavior summary to
-`results/agent3-vs-agent2.json`, and the full JSONL event log to
-`results/agent3-vs-agent2.jsonl`. Reusing these paths replaces the prior files.
-The JSON includes trade offers and outcomes, message examples, and an LLM
-summary. Count a run as an LLM run only when
-`behavior.llm.successful_responses` is greater than zero and
-`behavior.dialogue.messages_by_source.llm` is greater than zero. Check
-`failed_client_calls` and `fallback_decisions` too. The game currently completes
-with fallback decisions after a quota error or two consecutive transient API
-failures, so a completed game alone does not mean the model calls worked.
+Agent1 vs Agent2 needs no API configuration. For any matchup containing
+Agent3 or Agent4, first configure a working provider key, model, and API base
+URL in `.env` (see [LLM client setup](#llm-client-setup)). Agent3 uses the model
+for proposing and answering trades; Agent4 uses it for every decision and can
+make several calls per turn.
+
+Each command writes a per-game result and behavior summary to the `--output`
+JSON file and a full event log beside it with a `.jsonl` suffix. Reusing either
+path replaces that file. The result includes scores, trade outcomes, decision
+summaries, and dialogue samples. For LLM matchups, check
+`behavior.llm.successful_responses`, `failed_client_calls`, and
+`fallback_decisions` to see whether calls succeeded or fell back. The game
+continues with fallback decisions after a quota error or two consecutive
+transient API failures, so a completed game alone does not mean the model calls
+worked. To inspect generated negotiation text, check
+`behavior.dialogue.messages_by_source.llm` and the dialogue examples in the
+result JSON; rule-based and fallback messages are labeled `template`. In the
+JSONL event log, filter for `event: "negotiation.message"` and
+`source: "llm"` to see individual model-generated messages.
 
 LLM offer and response actions may include a short natural-language message.
 The public transcript is retained for the whole game, and each LLM prompt gets
@@ -78,11 +106,7 @@ turn, kind, and source (`llm` or `template`); rule-based and fallback actions
 receive labeled template messages. Structured trade records keep the offered
 and requested cards and the acceptance outcome alongside that dialogue.
 
-Built-in policy names are `Agent1` through `Agent4`. `Agent3` plants and
-harvests with the `Agent2` policy but asks a model to propose and answer
-trades; `Agent4` asks a model for every decision and falls back to `Agent1`
-when a reply is unusable. Both need the LLM setup below, and `Agent4` makes
-several paid API calls per turn. For ad hoc Python games, capture events with
+For ad hoc Python games, capture events with
 `configure_json_logging("game.jsonl")` as shown above. The CLI enables event
 logging automatically when `--output` is provided.
 

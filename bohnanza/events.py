@@ -4,10 +4,22 @@ from __future__ import annotations
 
 import json
 import logging
+from contextvars import ContextVar
 from typing import Any
 
 
 _EVENT_LOGGER = logging.getLogger("bohnanza.events")
+_EVENT_CONTEXT: ContextVar[dict[str, Any]] = ContextVar("bohnanza_event_context", default={})
+
+
+def set_event_context(**context: Any) -> None:
+    """Attach shared game/turn metadata to events until it is replaced or cleared."""
+    _EVENT_CONTEXT.set(context)
+
+
+def clear_event_context() -> None:
+    """Clear shared metadata at the end of a turn or game."""
+    _EVENT_CONTEXT.set({})
 
 
 def configure_json_logging(log_file: str | None = None) -> None:
@@ -41,5 +53,5 @@ def disable_json_logging() -> None:
 def log_event(event: str, **data: Any) -> None:
     """Emit one JSON-encoded event through the standard logging system."""
 
-    payload = {"event": event, **data}
+    payload = {**_EVENT_CONTEXT.get(), "event": event, **data}
     _EVENT_LOGGER.info(json.dumps(payload, sort_keys=True))
