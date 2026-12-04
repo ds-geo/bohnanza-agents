@@ -5,6 +5,8 @@ from .agents import Agent, Agent1, Agent2, RuleBasedAgent, StrategicPolicyAgent
 from .game import Game, GameConfig, GameResult
 from .events import configure_json_logging, disable_json_logging
 from .llm import (
+    LLMBudget,
+    LLMBudgetExceeded,
     LLMCallResult,
     LLMClient,
     LLMConfig,
@@ -50,6 +52,8 @@ __all__ = [
     "GameConfig",
     "GameResult",
     "LLMAgent",
+    "LLMBudget",
+    "LLMBudgetExceeded",
     "LLMCallResult",
     "LLMClient",
     "LLMConfig",

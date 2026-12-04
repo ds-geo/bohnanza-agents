@@ -146,6 +146,57 @@ class RetryableLLMError(RuntimeError):
     """A transient provider error that the wrapper may retry."""
 
 
+class LLMBudgetExceeded(RuntimeError):
+    """A shared spending limit refused another model call."""
+
+
+@dataclass
+class LLMBudget:
+    """One spending cap shared by any number of ``LLMClient`` instances.
+
+    Give the same budget object to every client in a game or batch and the
+    limits apply to their combined usage, which is how a matchup of several
+    LLM agents gets a single ceiling. ``spent_usd`` only accumulates when the
+    clients' configs carry token cost rates; ``calls`` always counts
+    successful completions. Set one or both limits.
+    """
+
+    max_cost_usd: float | None = None
+    max_calls: int | None = None
+    spent_usd: float = 0.0
+    calls: int = 0
+    _reported: bool = False
+
+    @property
+    def exhausted(self) -> bool:
+        if self.max_cost_usd is not None and self.spent_usd >= self.max_cost_usd:
+            return True
+        return self.max_calls is not None and self.calls >= self.max_calls
+
+    def check(self) -> None:
+        """Raise once the shared limit is reached; callers see a hard error."""
+        if self.exhausted:
+            if not self._reported:
+                self._reported = True
+                log_event(
+                    "llm.budget_exceeded",
+                    spent_usd=self.spent_usd,
+                    calls=self.calls,
+                    max_cost_usd=self.max_cost_usd,
+                    max_calls=self.max_calls,
+                )
+            raise LLMBudgetExceeded(
+                f"LLM budget exceeded: ${self.spent_usd:.4f} spent "
+                f"(limit {self.max_cost_usd}), {self.calls} calls "
+                f"(limit {self.max_calls})"
+            )
+
+    def record(self, cost_usd: float | None) -> None:
+        self.calls += 1
+        if cost_usd is not None:
+            self.spent_usd += cost_usd
+
+
 class LLMQuotaError(RuntimeError):
     """The provider rejected the request because its quota is exhausted."""
 
@@ -268,8 +319,10 @@ class LLMClient:
         *,
         transport: LLMTransport | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        budget: LLMBudget | None = None,
     ) -> None:
         self.config = config
+        self.budget = budget
         self.transport = (
             transport if transport is not None
             else CompatibleHTTPTransport(
@@ -291,6 +344,8 @@ class LLMClient:
         """Submit one prompt, retry transient failures, and record usage."""
         if not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("prompt cannot be empty")
+        if self.budget is not None:
+            self.budget.check()
 
         start = time.monotonic()
         attempts = 0
@@ -324,6 +379,8 @@ class LLMClient:
 
         latency = time.monotonic() - start
         cost = self._estimate_cost(response.input_tokens, response.output_tokens)
+        if self.budget is not None:
+            self.budget.record(cost)
         self.calls += 1
         self.total_input_tokens += response.input_tokens
         self.total_output_tokens += response.output_tokens

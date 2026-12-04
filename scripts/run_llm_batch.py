@@ -21,7 +21,14 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bohnanza import LLMClient, LLMConfig, LLMAgent, configure_json_logging, play_game
+from bohnanza import (
+    LLMBudget,
+    LLMClient,
+    LLMConfig,
+    LLMAgent,
+    configure_json_logging,
+    play_game,
+)
 from bohnanza.llm import _dotenv_value
 
 
@@ -58,6 +65,10 @@ def main() -> None:
                         help="USD per million input tokens")
     parser.add_argument("--output-rate", type=float, default=None,
                         help="USD per million output tokens")
+    parser.add_argument("--budget-usd", type=float, default=None,
+                        help="Shared spending cap in USD for the whole batch")
+    parser.add_argument("--budget-calls", type=int, default=None,
+                        help="Shared cap on successful LLM calls for the batch")
     parser.add_argument("--log", type=Path, default=Path("results/llm-events.jsonl"))
     parser.add_argument("--output", type=Path, default=Path("results/llm-batch.json"))
     args = parser.parse_args()
@@ -67,12 +78,20 @@ def main() -> None:
     args.log.parent.mkdir(parents=True, exist_ok=True)
     configure_json_logging(str(args.log))
 
-    client = LLMClient(LLMConfig(
-        model=args.model,
-        base_url=args.base_url,
-        input_cost_per_million_tokens=args.input_rate,
-        output_cost_per_million_tokens=args.output_rate,
-    ))
+    budget = None
+    if args.budget_usd is not None or args.budget_calls is not None:
+        budget = LLMBudget(
+            max_cost_usd=args.budget_usd, max_calls=args.budget_calls
+        )
+    client = LLMClient(
+        LLMConfig(
+            model=args.model,
+            base_url=args.base_url,
+            input_cost_per_million_tokens=args.input_rate,
+            output_cost_per_million_tokens=args.output_rate,
+        ),
+        budget=budget,
+    )
     llm = LLMAgent(client)
     matchup = [type(llm).__name__, args.opponent]
 
@@ -110,8 +129,11 @@ def main() -> None:
         print(f"game {offset + 1}/{args.games} seed={seed} "
               f"winner={result.winner} calls={calls} fallbacks={events['llm.fallback']}",
               flush=True)
-        if calls == 0:
-            print("no successful LLM calls this game; stopping batch", flush=True)
+        if budget is not None and budget.exhausted:
+            print("shared LLM budget exhausted; stopping batch", flush=True)
+            break
+        if failed > calls:
+            print("LLM calls mostly failing; stopping batch", flush=True)
             break
 
     wins = Counter(g["winner"] for g in games)
@@ -132,6 +154,16 @@ def main() -> None:
         "average_cost_per_game_usd": (
             client.total_estimated_cost_usd / n
             if client.total_estimated_cost_usd is not None else None
+        ),
+        "budget": (
+            {
+                "max_cost_usd": budget.max_cost_usd,
+                "max_calls": budget.max_calls,
+                "spent_usd": budget.spent_usd,
+                "calls": budget.calls,
+                "exhausted": budget.exhausted,
+            }
+            if budget is not None else None
         ),
         "results": games,
     }
