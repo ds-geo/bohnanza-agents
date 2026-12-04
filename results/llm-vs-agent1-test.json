@@ -1,0 +1,100 @@
+{
+  "average_cost_per_game_usd": 0.002596550000000002,
+  "average_llm_calls": 69.75,
+  "average_llm_fallbacks": 292.25,
+  "average_scores": {
+    "Agent1": 8.0,
+    "LLMAgent": 12.0
+  },
+  "games": 4,
+  "matchup": [
+    "LLMAgent",
+    "Agent1"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "results": [
+    {
+      "deck_exhaustions": 4,
+      "estimated_cost_usd": 0.010090900000000009,
+      "final_scores": {
+        "Agent1": 5,
+        "LLMAgent": 17
+      },
+      "input_tokens": 91329,
+      "invalid_offers": 0,
+      "llm_calls": 270,
+      "llm_decisions": 270,
+      "llm_failed_calls": 69,
+      "llm_fallbacks": 69,
+      "output_tokens": 2395,
+      "seed": 1,
+      "total_turns": 85,
+      "trades_accepted": 0,
+      "winner": "LLMAgent"
+    },
+    {
+      "deck_exhaustions": 3,
+      "estimated_cost_usd": 0.0001589,
+      "final_scores": {
+        "Agent1": 5,
+        "LLMAgent": 16
+      },
+      "input_tokens": 1445,
+      "invalid_offers": 0,
+      "llm_calls": 6,
+      "llm_decisions": 6,
+      "llm_failed_calls": 345,
+      "llm_fallbacks": 345,
+      "output_tokens": 36,
+      "seed": 2,
+      "total_turns": 88,
+      "trades_accepted": 0,
+      "winner": "LLMAgent"
+    },
+    {
+      "deck_exhaustions": 3,
+      "estimated_cost_usd": 0.00013640000000000006,
+      "final_scores": {
+        "Agent1": 12,
+        "LLMAgent": 5
+      },
+      "input_tokens": 1292,
+      "invalid_offers": 0,
+      "llm_calls": 3,
+      "llm_decisions": 3,
+      "llm_failed_calls": 393,
+      "llm_fallbacks": 393,
+      "output_tokens": 18,
+      "seed": 3,
+      "total_turns": 94,
+      "trades_accepted": 0,
+      "winner": "Agent1"
+    },
+    {
+      "deck_exhaustions": 4,
+      "estimated_cost_usd": 0.0,
+      "final_scores": {
+        "Agent1": 10,
+        "LLMAgent": 10
+      },
+      "input_tokens": 0,
+      "invalid_offers": 0,
+      "llm_calls": 0,
+      "llm_decisions": 0,
+      "llm_failed_calls": 362,
+      "llm_fallbacks": 362,
+      "output_tokens": 0,
+      "seed": 4,
+      "total_turns": 89,
+      "trades_accepted": 0,
+      "winner": "LLMAgent"
+    }
+  ],
+  "total_estimated_cost_usd": 0.010386200000000009,
+  "total_input_tokens": 94066,
+  "total_output_tokens": 2449,
+  "wins": {
+    "Agent1": 1,
+    "LLMAgent": 3
+  }
+}
