@@ -119,7 +119,7 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
                         target_index=offer.responder,
                         kind="offer",
                         source="template",
-                        policy=agent_names[offer.proposer],
+                        policy=labels[offer.proposer],
                         offer={
                             "proposer_source": "face_up" if offer.proposer_face_up else "hand",
                             "offered_indices": list(offer.proposer_gives),
@@ -138,7 +138,7 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
                         target_index=offer.proposer,
                         kind="acceptance" if accepted else "rejection",
                         source="template",
-                        policy=agent_names[offer.responder],
+                        policy=labels[offer.responder],
                         offer={
                             "offered_cards": offered_beans,
                             "requested_cards": requested_beans,
