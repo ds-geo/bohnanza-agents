@@ -57,6 +57,17 @@ class Checker:
         self.offers_this_turn: Counter = Counter()
         self.current_turn: int | None = None
         self.game_open = False
+        self.player_names: list[str] = []
+        self.trade_proposals: dict[str, dict] = {}
+        self.trade_records: dict[str, dict] = {}
+
+    def _finish_trades(self, index: int) -> None:
+        for trade_id, proposal in self.trade_proposals.items():
+            if trade_id not in self.trade_records:
+                self.flag(index, f"trade proposal {trade_id} has no trade.record")
+        for trade_id in self.trade_records:
+            if trade_id not in self.trade_proposals:
+                self.flag(index, f"trade.record {trade_id} has no trade.proposed")
 
     def flag(self, index: int, message: str) -> None:
         self.violations.append(f"line {index}: {message}")
@@ -126,10 +137,13 @@ class Checker:
         snapshots = self._take_players(event, index)
 
         if kind == "game.started":
+            if self.game_open:
+                self._finish_trades(index)
             violations = self.violations
             self.__init__()
             self.violations = violations
             self.game_open = True
+            self.player_names = list(event.get("players") or [])
             return
 
         if kind == "turn.started":
@@ -143,15 +157,24 @@ class Checker:
                 }
             return
 
-        if kind == "trade.offered":
+        if kind in ("trade.offered", "trade.proposed"):
             key = (self.current_turn, event.get("responder"))
+            if kind == "trade.proposed":
+                key = (turn if turn is not None else self.current_turn,
+                       event.get("responder"))
             self.offers_this_turn[key] += 1
             if self.offers_this_turn[key] > 1:
                 self.flag(
                     index,
-                    f"responder {event.get('responder')} got a second offer "
-                    f"in turn {self.current_turn}",
+                    f"responder {event.get('responder')} got more than one offer "
+                    f"in a turn ({key[0]})",
                 )
+            if kind == "trade.proposed":
+                self._check_trade_proposal(index, event)
+            return
+
+        if kind == "trade.record":
+            self._check_trade_record(index, event)
             return
 
         if kind == "trade.responded":
@@ -285,12 +308,96 @@ class Checker:
         for name, state in snapshots.items():
             self.states[name] = state
 
+        if kind == "game.finished":
+            self._finish_trades(index)
+            self.game_open = False
+
+    def _check_trade_proposal(self, index: int, event: dict) -> None:
+        trade_id = event.get("trade_id")
+        if not isinstance(trade_id, str) or not trade_id:
+            self.flag(index, "trade.proposed is missing trade_id")
+            return
+        if trade_id in self.trade_proposals:
+            self.flag(index, f"duplicate trade.proposed for {trade_id}")
+        self.trade_proposals[trade_id] = event
+
+        proposer_source = (
+            event.get("face_up") if event.get("proposer_face_up")
+            else event.get("proposer_hand")
+        )
+        proposer_indices = event.get("proposer_gives") or []
+        responder_hand = event.get("responder_hand")
+        responder_indices = event.get("responder_gives") or []
+        if isinstance(proposer_source, list):
+            if any(not isinstance(i, int) or i < 0 or i >= len(proposer_source)
+                   for i in proposer_indices):
+                self.flag(index, "proposer trade index is outside the logged card order")
+            elif [proposer_source[i] for i in proposer_indices] != event.get("offered_cards", []):
+                self.flag(index, "offered_cards do not match proposer indices")
+        if isinstance(responder_hand, list):
+            if any(not isinstance(i, int) or i < 0 or i >= len(responder_hand)
+                   for i in responder_indices):
+                self.flag(index, "responder trade index is outside the logged hand order")
+            elif [responder_hand[i] for i in responder_indices] != event.get("requested_cards", []):
+                self.flag(index, "requested_cards do not match responder indices")
+
+    def _check_trade_record(self, index: int, event: dict) -> None:
+        trade_id = event.get("trade_id")
+        if not isinstance(trade_id, str) or not trade_id:
+            self.flag(index, "trade.record is missing trade_id")
+            return
+        if trade_id in self.trade_records:
+            self.flag(index, f"duplicate trade.record for {trade_id}")
+        self.trade_records[trade_id] = event
+
+        proposal = self.trade_proposals.get(trade_id)
+        if proposal is None:
+            self.flag(index, f"trade.record {trade_id} has no earlier trade.proposed")
+        else:
+            for field in ("turn_number", "proposer", "responder", "proposer_gives",
+                          "responder_gives", "proposer_face_up"):
+                if event.get(field) != proposal.get(field):
+                    self.flag(index, f"trade.record {trade_id} disagrees with proposal {field}")
+
+        outcome = event.get("outcome")
+        if outcome not in ("accepted", "rejected", "countered"):
+            self.flag(index, f"trade.record has unknown outcome {outcome!r}")
+        if outcome == "accepted" and event.get("valid") is not True:
+            self.flag(index, "invalid trade was accepted")
+        if event.get("validation_error") and event.get("valid") is not False:
+            self.flag(index, "trade has validation_error but is not marked invalid")
+
+        expected: Counter = Counter()
+        if outcome == "accepted":
+            proposer = self._player_name(event.get("proposer"))
+            responder = self._player_name(event.get("responder"))
+            expected.update((proposer, responder, card)
+                            for card in event.get("offered_cards", []))
+            expected.update((responder, proposer, card)
+                            for card in event.get("requested_cards", []))
+
+        actual: Counter = Counter()
+        for transfer in event.get("transfers") or []:
+            source = transfer.get("from_player")
+            target = transfer.get("to_player")
+            actual.update((source, target, card) for card in transfer.get("cards", []))
+        if actual != expected:
+            self.flag(index, f"trade cards do not match transfers: expected "
+                             f"{dict(expected)}, got {dict(actual)}")
+
+    def _player_name(self, value):
+        if isinstance(value, int) and 0 <= value < len(self.player_names):
+            return self.player_names[value]
+        return value
+
 
 def check_log(path: Path) -> list[str]:
     checker = Checker()
     violations: list[str] = []
+    last_index = 0
     with path.open(encoding="utf-8") as handle:
         for index, line in enumerate(handle, start=1):
+            last_index = index
             line = line.strip()
             if not line:
                 continue
@@ -300,7 +407,19 @@ def check_log(path: Path) -> list[str]:
                 violations.append(f"line {index}: unparseable JSON ({exc})")
                 continue
             checker.check(index, event)
+    if checker.game_open:
+        checker._finish_trades(last_index)
     return violations + checker.violations
+
+
+def check_events(events: list[dict]) -> list[str]:
+    """Check an in-memory event sequence (used by regression tests)."""
+    checker = Checker()
+    for index, event in enumerate(events, start=1):
+        checker.check(index, event)
+    if checker.game_open:
+        checker._finish_trades(len(events))
+    return checker.violations
 
 
 def main() -> None:

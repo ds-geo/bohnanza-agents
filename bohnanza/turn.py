@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from enum import Enum
 from typing import Iterable, Sequence
+from uuid import uuid4
 
 from .cards import Deck
 from .events import log_event
@@ -41,6 +42,7 @@ class Turn:
         *,
         negotiation_history: list[dict[str, object]] | None = None,
         turn_number: int | None = None,
+        game_id: str | None = None,
     ) -> None:
         if not players:
             raise ValueError("A turn requires at least one player")
@@ -51,6 +53,7 @@ class Turn:
         self.deck = deck
         self.active_index = active_index
         self.turn_number = turn_number
+        self.game_id = game_id or f"game-{uuid4().hex}"
         self.phase = TurnPhase.PLANT
         self.face_up: list[str] = []
         self.pending: dict[int, list[str]] = {
@@ -120,6 +123,7 @@ class Turn:
             raise ValueError("A negotiation message cannot exceed 500 characters")
 
         entry: dict[str, object] = {
+            "game_id": self.game_id,
             "message_id": len(self.negotiation_history) + 1,
             "turn_number": self.turn_number,
             "speaker": self.players[speaker_index].name,
@@ -144,11 +148,12 @@ class Turn:
         to_player: int,
         hand_indices: Iterable[int] = (),
         face_up_indices: Iterable[int] = (),
+        trade_id: str | None = None,
     ) -> list[str]:
         """Move cards to another player's pile of cards awaiting planting.
 
-        This is the primitive behind both trades and donations; a trade is two
-        transfers. Validated trade objects will call it in a later commit.
+        The optional trade ID marks a transfer as part of the canonical trade
+        record, so it is not emitted again as a standalone event.
         """
 
         self._require_phase(TurnPhase.DRAW_TRADE)
@@ -172,16 +177,17 @@ class Turn:
         ]
         moved.reverse()
         self.pending[to_player].extend(moved)
-        log_event(
-            "trade.transferred",
-            from_player=self.players[from_player].name,
-            to_player=self.players[to_player].name,
-            cards=moved,
-            players=[
-                self._player_state(from_player),
-                self._player_state(to_player),
-            ],
-        )
+        if trade_id is None:
+            log_event(
+                "cards.transferred",
+                from_player=self.players[from_player].name,
+                to_player=self.players[to_player].name,
+                cards=moved,
+                players=[
+                    self._player_state(from_player),
+                    self._player_state(to_player),
+                ],
+            )
         return moved
 
     def end_trade_phase(self) -> None:
@@ -256,6 +262,9 @@ class Turn:
         except IndexError as exc:
             raise IndexError(f"No player at index {player_index}") from exc
 
+        harvested_field = player.fields[field_index]
+        bean_type = harvested_field.bean_type
+        bean_count = len(harvested_field.beans)
         earned, cards = player.harvest(field_index)
         for bean in cards:
             self.deck.discard(bean)
@@ -263,6 +272,8 @@ class Turn:
             "player.harvested",
             player_index,
             field_index=field_index,
+            bean_type=bean_type,
+            bean_count=bean_count,
             discarded=cards,
             coins_earned=earned,
         )

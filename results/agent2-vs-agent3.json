@@ -1,0 +1,609 @@
+{
+  "average_scores": {
+    "Agent2": 35.0,
+    "Agent3": 43.0
+  },
+  "average_turns": 125.0,
+  "behavior": {
+    "dialogue": {
+      "examples": [
+        {
+          "event_index": 24,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "offer",
+          "message": "I see you have two Chilis. If you take my face-up Chili, you can harvest your Chili field for a coin or build it up further. I'm looking for your Black-eyed bean to match my Black-eyed in hand.",
+          "message_id": 1,
+          "policy": "PolicyNegotiationAgent",
+          "source": "llm",
+          "speaker": "Agent3#2",
+          "target": "Agent2#1",
+          "turn_number": 2
+        },
+        {
+          "event_index": 27,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "acceptance",
+          "message": "I accept this offer.",
+          "message_id": 2,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#1",
+          "target": "Agent3#2",
+          "turn_number": 2
+        },
+        {
+          "event_index": 66,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "offer",
+          "message": "I'll trade you my face-up Black-eyed bean for your Black-eyed bean (index 4). This helps us both consolidate our fields.",
+          "message_id": 3,
+          "policy": "PolicyNegotiationAgent",
+          "source": "llm",
+          "speaker": "Agent3#2",
+          "target": "Agent2#1",
+          "turn_number": 4
+        },
+        {
+          "event_index": 69,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "acceptance",
+          "message": "I accept this offer.",
+          "message_id": 4,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#1",
+          "target": "Agent3#2",
+          "turn_number": 4
+        },
+        {
+          "event_index": 92,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "acceptance",
+          "message": "I accept your offer. Since I already have a Wax bean in my field, this trade helps me consolidate my position and increase my future yield.",
+          "message_id": 6,
+          "policy": "PolicyNegotiationAgent",
+          "source": "llm",
+          "speaker": "Agent3#2",
+          "target": "Agent2#1",
+          "turn_number": 5
+        },
+        {
+          "event_index": 118,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "offer",
+          "message": "I see you have two Blue beans in your hand. I'd like to trade my face-up Garden bean for one of your Blue beans to help us both clear out our hands and improve our field sets.",
+          "message_id": 7,
+          "policy": "PolicyNegotiationAgent",
+          "source": "llm",
+          "speaker": "Agent3#2",
+          "target": "Agent2#1",
+          "turn_number": 6
+        },
+        {
+          "event_index": 142,
+          "game_id": "game-051db6d696284452b6804e765e62fc60",
+          "kind": "acceptance",
+          "message": "I accept your offer. Exchanging a Wax bean for a Stink bean helps me align my hand with the Stink bean I am about to plant, making my field management more efficient.",
+          "message_id": 10,
+          "policy": "PolicyNegotiationAgent",
+          "source": "llm",
+          "speaker": "Agent3#2",
+          "target": "Agent2#1",
+          "turn_number": 7
+        }
+      ],
+      "messages": 162,
+      "messages_by_kind": {
+        "acceptance": 64,
+        "offer": 81,
+        "rejection": 17
+      },
+      "messages_by_source": {
+        "llm": 79,
+        "template": 83
+      },
+      "total_words": 3649
+    },
+    "llm": {
+      "action_patterns_by_player": {
+        "Agent3#2": {
+          "accept": 21,
+          "exchange_from_face_up": 59
+        }
+      },
+      "action_patterns_by_type": {
+        "propose": {
+          "exchange_from_face_up": 59
+        },
+        "respond": {
+          "accept": 21
+        }
+      },
+      "decisions_by_player": {
+        "Agent3#2": 80
+      },
+      "decisions_by_type": {
+        "propose": 59,
+        "respond": 21
+      },
+      "estimated_cost_usd": null,
+      "failed_client_calls": 3,
+      "failures_by_error": {
+        "RetryableLLMError": 3
+      },
+      "fallback_decisions": 4,
+      "http_attempts": 107,
+      "input_tokens": 162115,
+      "models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "output_tokens": 5468,
+      "successful_responses": 80,
+      "unavailable_events": 0
+    },
+    "policy_decisions": {
+      "Agent2": {
+        "decisions": {
+          "harvest": 354,
+          "plant": 582,
+          "propose": 67,
+          "respond": 60
+        },
+        "reason_codes": {
+          "harvest:harvest_lowest_yield_avoiding_upcoming_beans": 152,
+          "harvest:harvest_lowest_yield_no_safe_alternative": 202,
+          "plant:plant_empty_field": 358,
+          "plant:plant_matching_field": 224,
+          "propose:no_blocked_bean_in_urgency_window": 34,
+          "propose:responder_has_no_bean_matching_proposer_field": 10,
+          "propose:trade_urgent_bean_for_plantable_matching_bean": 23,
+          "respond:accept_without_increasing_hand_urgency": 43,
+          "respond:reject_incoming_cards_not_plantable_for_free": 1,
+          "respond:reject_trade_increases_hand_urgency": 16
+        }
+      }
+    },
+    "trading": {
+      "acceptance_rate": 0.7901234567901234,
+      "accepted": 64,
+      "cards_transferred": 139,
+      "examples": [
+        {
+          "accepted": true,
+          "event_index": 28,
+          "offered_cards": [
+            "Chili"
+          ],
+          "proposer": "Agent3#2",
+          "proposer_message": "I see you have two Chilis. If you take my face-up Chili, you can harvest your Chili field for a coin or build it up further. I'm looking for your Black-eyed bean to match my Black-eyed in hand.",
+          "proposer_source": "face_up",
+          "requested_cards": [
+            "Black-eyed"
+          ],
+          "responder": "Agent2#1",
+          "responder_message": "I accept this offer.",
+          "trade_id": "trade-39af5cd7d208439389794d899fcf3d59",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": true,
+          "event_index": 70,
+          "offered_cards": [
+            "Black-eyed"
+          ],
+          "proposer": "Agent3#2",
+          "proposer_message": "I'll trade you my face-up Black-eyed bean for your Black-eyed bean (index 4). This helps us both consolidate our fields.",
+          "proposer_source": "face_up",
+          "requested_cards": [
+            "Black-eyed"
+          ],
+          "responder": "Agent2#1",
+          "responder_message": "I accept this offer.",
+          "trade_id": "trade-68f4b8a029f64d76b5e0085df7434d70",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": true,
+          "event_index": 93,
+          "offered_cards": [
+            "Wax"
+          ],
+          "proposer": "Agent2#1",
+          "proposer_message": "I can offer Wax in exchange for Black-eyed. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Black-eyed"
+          ],
+          "responder": "Agent3#2",
+          "responder_message": "I accept your offer. Since I already have a Wax bean in my field, this trade helps me consolidate my position and increase my future yield.",
+          "trade_id": "trade-f0ec2ce7f2af46ff80549a0c940f2004",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 122,
+          "offered_cards": [
+            "Garden"
+          ],
+          "proposer": "Agent3#2",
+          "proposer_message": "I see you have two Blue beans in your hand. I'd like to trade my face-up Garden bean for one of your Blue beans to help us both clear out our hands and improve our field sets.",
+          "proposer_source": "face_up",
+          "requested_cards": [
+            "Blue"
+          ],
+          "responder": "Agent2#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-feb969edce714cd595c0a5a146054295",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 170,
+          "offered_cards": [
+            "Wax"
+          ],
+          "proposer": "Agent3#2",
+          "proposer_message": "I see you have several Blue beans. Since I have a Stink bean in my hand and you have a Blue bean in your hand, would you trade one of your Blue beans for my face-up Wax bean? It helps me clear my face-up inventory while you work toward a larger Blue bean harvest.",
+          "proposer_source": "face_up",
+          "requested_cards": [
+            "Blue"
+          ],
+          "responder": "Agent2#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-b5cc465191634dc6982ead300722c956",
+          "valid": true,
+          "validation_error": null
+        }
+      ],
+      "invalid": 0,
+      "offers": 81,
+      "offers_by_proposer": {
+        "Agent2#1": 21,
+        "Agent3#2": 60
+      },
+      "offers_by_source": {
+        "face_up": 58,
+        "hand": 23
+      },
+      "rejected": 17,
+      "responses": 81,
+      "responses_by_player": {
+        "Agent2#1": {
+          "accepted": 43,
+          "rejected": 17
+        },
+        "Agent3#2": {
+          "accepted": 21
+        }
+      },
+      "transferred_beans": {
+        "Black-eyed": 14,
+        "Blue": 21,
+        "Chili": 23,
+        "Cocoa": 4,
+        "Garden": 1,
+        "Green": 16,
+        "Red": 6,
+        "Soy": 13,
+        "Stink": 19,
+        "Wax": 22
+      }
+    }
+  },
+  "games": 1,
+  "matchup": [
+    "Agent2",
+    "Agent3"
+  ],
+  "results": [
+    {
+      "behavior": {
+        "dialogue": {
+          "examples": [
+            {
+              "event_index": 24,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "offer",
+              "message": "I see you have two Chilis. If you take my face-up Chili, you can harvest your Chili field for a coin or build it up further. I'm looking for your Black-eyed bean to match my Black-eyed in hand.",
+              "message_id": 1,
+              "policy": "PolicyNegotiationAgent",
+              "source": "llm",
+              "speaker": "Agent3#2",
+              "target": "Agent2#1",
+              "turn_number": 2
+            },
+            {
+              "event_index": 27,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "acceptance",
+              "message": "I accept this offer.",
+              "message_id": 2,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#1",
+              "target": "Agent3#2",
+              "turn_number": 2
+            },
+            {
+              "event_index": 66,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "offer",
+              "message": "I'll trade you my face-up Black-eyed bean for your Black-eyed bean (index 4). This helps us both consolidate our fields.",
+              "message_id": 3,
+              "policy": "PolicyNegotiationAgent",
+              "source": "llm",
+              "speaker": "Agent3#2",
+              "target": "Agent2#1",
+              "turn_number": 4
+            },
+            {
+              "event_index": 69,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "acceptance",
+              "message": "I accept this offer.",
+              "message_id": 4,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#1",
+              "target": "Agent3#2",
+              "turn_number": 4
+            },
+            {
+              "event_index": 92,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "acceptance",
+              "message": "I accept your offer. Since I already have a Wax bean in my field, this trade helps me consolidate my position and increase my future yield.",
+              "message_id": 6,
+              "policy": "PolicyNegotiationAgent",
+              "source": "llm",
+              "speaker": "Agent3#2",
+              "target": "Agent2#1",
+              "turn_number": 5
+            },
+            {
+              "event_index": 118,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "offer",
+              "message": "I see you have two Blue beans in your hand. I'd like to trade my face-up Garden bean for one of your Blue beans to help us both clear out our hands and improve our field sets.",
+              "message_id": 7,
+              "policy": "PolicyNegotiationAgent",
+              "source": "llm",
+              "speaker": "Agent3#2",
+              "target": "Agent2#1",
+              "turn_number": 6
+            },
+            {
+              "event_index": 142,
+              "game_id": "game-051db6d696284452b6804e765e62fc60",
+              "kind": "acceptance",
+              "message": "I accept your offer. Exchanging a Wax bean for a Stink bean helps me align my hand with the Stink bean I am about to plant, making my field management more efficient.",
+              "message_id": 10,
+              "policy": "PolicyNegotiationAgent",
+              "source": "llm",
+              "speaker": "Agent3#2",
+              "target": "Agent2#1",
+              "turn_number": 7
+            }
+          ],
+          "messages": 162,
+          "messages_by_kind": {
+            "acceptance": 64,
+            "offer": 81,
+            "rejection": 17
+          },
+          "messages_by_source": {
+            "llm": 79,
+            "template": 83
+          },
+          "total_words": 3649
+        },
+        "llm": {
+          "action_patterns_by_player": {
+            "Agent3#2": {
+              "accept": 21,
+              "exchange_from_face_up": 59
+            }
+          },
+          "action_patterns_by_type": {
+            "propose": {
+              "exchange_from_face_up": 59
+            },
+            "respond": {
+              "accept": 21
+            }
+          },
+          "decisions_by_player": {
+            "Agent3#2": 80
+          },
+          "decisions_by_type": {
+            "propose": 59,
+            "respond": 21
+          },
+          "estimated_cost_usd": null,
+          "failed_client_calls": 3,
+          "failures_by_error": {
+            "RetryableLLMError": 3
+          },
+          "fallback_decisions": 4,
+          "http_attempts": 107,
+          "input_tokens": 162115,
+          "models": [
+            "gemini-3.1-flash-lite"
+          ],
+          "output_tokens": 5468,
+          "successful_responses": 80,
+          "unavailable_events": 0
+        },
+        "policy_decisions": {
+          "Agent2": {
+            "decisions": {
+              "harvest": 354,
+              "plant": 582,
+              "propose": 67,
+              "respond": 60
+            },
+            "reason_codes": {
+              "harvest:harvest_lowest_yield_avoiding_upcoming_beans": 152,
+              "harvest:harvest_lowest_yield_no_safe_alternative": 202,
+              "plant:plant_empty_field": 358,
+              "plant:plant_matching_field": 224,
+              "propose:no_blocked_bean_in_urgency_window": 34,
+              "propose:responder_has_no_bean_matching_proposer_field": 10,
+              "propose:trade_urgent_bean_for_plantable_matching_bean": 23,
+              "respond:accept_without_increasing_hand_urgency": 43,
+              "respond:reject_incoming_cards_not_plantable_for_free": 1,
+              "respond:reject_trade_increases_hand_urgency": 16
+            }
+          }
+        },
+        "trading": {
+          "acceptance_rate": 0.7901234567901234,
+          "accepted": 64,
+          "cards_transferred": 139,
+          "examples": [
+            {
+              "accepted": true,
+              "event_index": 28,
+              "offered_cards": [
+                "Chili"
+              ],
+              "proposer": "Agent3#2",
+              "proposer_message": "I see you have two Chilis. If you take my face-up Chili, you can harvest your Chili field for a coin or build it up further. I'm looking for your Black-eyed bean to match my Black-eyed in hand.",
+              "proposer_source": "face_up",
+              "requested_cards": [
+                "Black-eyed"
+              ],
+              "responder": "Agent2#1",
+              "responder_message": "I accept this offer.",
+              "trade_id": "trade-39af5cd7d208439389794d899fcf3d59",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": true,
+              "event_index": 70,
+              "offered_cards": [
+                "Black-eyed"
+              ],
+              "proposer": "Agent3#2",
+              "proposer_message": "I'll trade you my face-up Black-eyed bean for your Black-eyed bean (index 4). This helps us both consolidate our fields.",
+              "proposer_source": "face_up",
+              "requested_cards": [
+                "Black-eyed"
+              ],
+              "responder": "Agent2#1",
+              "responder_message": "I accept this offer.",
+              "trade_id": "trade-68f4b8a029f64d76b5e0085df7434d70",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": true,
+              "event_index": 93,
+              "offered_cards": [
+                "Wax"
+              ],
+              "proposer": "Agent2#1",
+              "proposer_message": "I can offer Wax in exchange for Black-eyed. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Black-eyed"
+              ],
+              "responder": "Agent3#2",
+              "responder_message": "I accept your offer. Since I already have a Wax bean in my field, this trade helps me consolidate my position and increase my future yield.",
+              "trade_id": "trade-f0ec2ce7f2af46ff80549a0c940f2004",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 122,
+              "offered_cards": [
+                "Garden"
+              ],
+              "proposer": "Agent3#2",
+              "proposer_message": "I see you have two Blue beans in your hand. I'd like to trade my face-up Garden bean for one of your Blue beans to help us both clear out our hands and improve our field sets.",
+              "proposer_source": "face_up",
+              "requested_cards": [
+                "Blue"
+              ],
+              "responder": "Agent2#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-feb969edce714cd595c0a5a146054295",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 170,
+              "offered_cards": [
+                "Wax"
+              ],
+              "proposer": "Agent3#2",
+              "proposer_message": "I see you have several Blue beans. Since I have a Stink bean in my hand and you have a Blue bean in your hand, would you trade one of your Blue beans for my face-up Wax bean? It helps me clear my face-up inventory while you work toward a larger Blue bean harvest.",
+              "proposer_source": "face_up",
+              "requested_cards": [
+                "Blue"
+              ],
+              "responder": "Agent2#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-b5cc465191634dc6982ead300722c956",
+              "valid": true,
+              "validation_error": null
+            }
+          ],
+          "invalid": 0,
+          "offers": 81,
+          "offers_by_proposer": {
+            "Agent2#1": 21,
+            "Agent3#2": 60
+          },
+          "offers_by_source": {
+            "face_up": 58,
+            "hand": 23
+          },
+          "rejected": 17,
+          "responses": 81,
+          "responses_by_player": {
+            "Agent2#1": {
+              "accepted": 43,
+              "rejected": 17
+            },
+            "Agent3#2": {
+              "accepted": 21
+            }
+          },
+          "transferred_beans": {
+            "Black-eyed": 14,
+            "Blue": 21,
+            "Chili": 23,
+            "Cocoa": 4,
+            "Garden": 1,
+            "Green": 16,
+            "Red": 6,
+            "Soy": 13,
+            "Stink": 19,
+            "Wax": 22
+          }
+        }
+      },
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent2": 35,
+        "Agent3": 43
+      },
+      "game_id": "game-051db6d696284452b6804e765e62fc60",
+      "seed": 1208,
+      "total_turns": 125,
+      "winner": "Agent3"
+    }
+  ],
+  "wins": {
+    "Agent2": 0,
+    "Agent3": 1
+  }
+}

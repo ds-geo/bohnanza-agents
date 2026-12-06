@@ -64,7 +64,8 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
 
     player_names = [f"{name}#{index + 1}" for index, name in enumerate(labels)]
     game = Game(GameConfig(player_names=player_names, seed=seed))
-    log_event("game.started", players=player_names, policies=labels, seed=seed)
+    log_event("game.started", game_id=game.game_id, players=player_names,
+              policies=labels, seed=seed)
     while not game.is_over:
         turn = game.start_turn()
         player = turn.active_player
@@ -109,6 +110,17 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
                 responder_hand[i] for i in offer.responder_gives
                 if 0 <= i < len(responder_hand)
             ]
+            offer.validation_valid = valid
+            offer.validation_error = reason or None
+            offer.offered_cards = offered_beans
+            offer.requested_cards = requested_beans
+            offer.log_proposal(
+                proposer_hand=list(turn.players[offer.proposer].hand)
+                if 0 <= offer.proposer < len(turn.players) else None,
+                responder_hand=list(responder_hand),
+                face_up=list(turn.face_up),
+            )
+            transfers: list[dict[str, object]] = []
             accepted = False
             if valid:
                 if not offer.message:
@@ -144,39 +156,36 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
                             "requested_cards": requested_beans,
                         },
                     )
-            log_event(
-                "trade.responded",
-                proposer=player.name,
-                responder=turn.players[responder_index].name,
-                proposer_gives=offer.proposer_gives,
-                responder_gives=offer.responder_gives,
-                offered_beans=offered_beans,
-                requested_beans=requested_beans,
-                proposer_source="face_up" if offer.proposer_face_up else "hand",
-                proposer_message=offer.message,
-                responder_message=offer.response_message,
-                valid=valid,
-                validation_error=reason,
-                accepted=bool(accepted),
-                players=[{
-                    "name": p.name, "hand": list(p.hand), "coins": p.coins,
-                    "fields": [{"bean_type": f.bean_type, "beans": list(f.beans)} for f in p.fields],
-                } for p in turn.players],
-            )
             if not valid:
                 offer.reject()
             elif accepted:
                 offer.accept()
                 if offer.proposer_gives:
-                    turn.transfer(
+                    moved = turn.transfer(
                         offer.proposer, offer.responder,
                         face_up_indices=offer.proposer_gives if offer.proposer_face_up else (),
                         hand_indices=() if offer.proposer_face_up else offer.proposer_gives,
+                        trade_id=offer.trade_id,
                     )
+                    transfers.append({
+                        "from_player": turn.players[offer.proposer].name,
+                        "to_player": turn.players[offer.responder].name,
+                        "cards": moved,
+                    })
                 if offer.responder_gives:
-                    turn.transfer(offer.responder, offer.proposer, hand_indices=offer.responder_gives)
+                    moved = turn.transfer(
+                        offer.responder, offer.proposer,
+                        hand_indices=offer.responder_gives,
+                        trade_id=offer.trade_id,
+                    )
+                    transfers.append({
+                        "from_player": turn.players[offer.responder].name,
+                        "to_player": turn.players[offer.proposer].name,
+                        "cards": moved,
+                    })
             else:
                 offer.reject()
+            offer.log_record(transfers)
 
         turn.end_trade_phase()
         for index, pending in turn.pending.items():
@@ -195,12 +204,23 @@ def play_game(agent_names: Sequence[str | Agent], *, seed: int | None = None) ->
         game.end_turn()
 
     result = game.finalize()
-    result.final_scores = {policy: result.final_scores[player]
-                           for policy, player in zip(labels, player_names)}
-    result.winner = labels[player_names.index(result.winner)]
-    log_event("game.finished", winner=result.winner, scores=result.final_scores,
+    result_labels = _result_labels(labels)
+    result.final_scores = {
+        result_label: result.final_scores[player]
+        for result_label, player in zip(result_labels, player_names)
+    }
+    result.winner = result_labels[player_names.index(result.winner)]
+    log_event("game.finished", game_id=game.game_id, winner=result.winner,
+              scores=result.final_scores,
               total_turns=result.total_turns, deck_exhaustions=result.deck_exhaustions)
     return result
+
+
+def _result_labels(agent_names: Sequence[str]) -> list[str]:
+    """Use policy names when unique and seat-qualified names for mirror games."""
+    if len(set(agent_names)) == len(agent_names):
+        return list(agent_names)
+    return [f"{name}#{seat}" for seat, name in enumerate(agent_names, 1)]
 
 
 def run_batch(
@@ -214,6 +234,7 @@ def run_batch(
     wins: Counter[str] = Counter()
     results: list[dict] = []
     turn_total = 0
+    result_labels = _result_labels(matchup)
     for offset in range(games):
         result = play_game(matchup, seed=seed + offset)
         wins[result.winner] += 1
@@ -222,8 +243,8 @@ def run_batch(
         results.append({"seed": seed + offset, **asdict(result)})
     return BatchSummary(
         matchup=list(matchup), games=games,
-        wins={name: wins[name] for name in matchup},
-        average_scores={name: totals[name] / games for name in matchup},
+        wins={name: wins[name] for name in result_labels},
+        average_scores={name: totals[name] / games for name in result_labels},
         average_turns=turn_total / games, results=results,
     )
 

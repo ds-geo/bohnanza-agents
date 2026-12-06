@@ -115,21 +115,29 @@ def _summarize_behavior(indexed_events: list[tuple[int, dict]]) -> dict:
         },
     }
 
-    responses = [event for event in events if event.get("event") == "trade.responded"]
-    offers = [event for event in events if event.get("event") == "trade.offered"]
-    transfers = [event for event in events if event.get("event") == "trade.transferred"]
+    responses = [event for event in events if event.get("event") == "trade.record"]
+    offers = [event for event in events if event.get("event") == "trade.proposed"]
+    transfers = [
+        transfer for event in responses for transfer in event.get("transfers", [])
+    ]
     transferred_beans: Counter[str] = Counter()
     for event in transfers:
         transferred_beans.update(event.get("cards", []))
 
-    accepted = [event for event in responses if event.get("accepted") is True]
-    rejected = [event for event in responses if event.get("accepted") is not True]
-    response_outcomes_by_player: dict[str, Counter[str]] = defaultdict(Counter)
-    for event in responses:
-        outcome = "accepted" if event.get("accepted") is True else "rejected"
-        response_outcomes_by_player[str(event.get("responder", "unknown"))][outcome] += 1
+    accepted = [event for event in responses if event.get("outcome") == "accepted"]
+    rejected = [event for event in responses if event.get("outcome") != "accepted"]
     started = next((event for event in events if event.get("event") == "game.started"), {})
     player_names = started.get("players", [])
+    response_outcomes_by_player: dict[str, Counter[str]] = defaultdict(Counter)
+    for event in responses:
+        outcome = "accepted" if event.get("outcome") == "accepted" else "rejected"
+        responder = event.get("responder", -1)
+        responder_name = (
+            player_names[responder]
+            if isinstance(responder, int) and 0 <= responder < len(player_names)
+            else str(responder)
+        )
+        response_outcomes_by_player[responder_name][outcome] += 1
     offers_by_proposer = Counter(
         player_names[event["proposer"]]
         if 0 <= event.get("proposer", -1) < len(player_names)
@@ -138,31 +146,38 @@ def _summarize_behavior(indexed_events: list[tuple[int, dict]]) -> dict:
     )
     response_events = [
         (index, event) for index, event in indexed_events
-        if event.get("event") == "trade.responded"
+        if event.get("event") == "trade.record"
     ]
 
     def example(index: int, event: dict) -> dict:
         return {
             "event_index": index,
-            "proposer": event.get("proposer"),
-            "responder": event.get("responder"),
-            "proposer_source": event.get("proposer_source"),
-            "offered_cards": event.get("offered_beans", []),
-            "requested_cards": event.get("requested_beans", []),
-            "proposer_message": event.get("proposer_message"),
-            "responder_message": event.get("responder_message"),
+            "proposer": player_names[event["proposer"]]
+            if isinstance(event.get("proposer"), int)
+            and 0 <= event["proposer"] < len(player_names)
+            else event.get("proposer"),
+            "responder": player_names[event["responder"]]
+            if isinstance(event.get("responder"), int)
+            and 0 <= event["responder"] < len(player_names)
+            else event.get("responder"),
+            "trade_id": event.get("trade_id"),
+            "proposer_source": "face_up" if event.get("proposer_face_up") else "hand",
+            "offered_cards": event.get("offered_cards", []),
+            "requested_cards": event.get("requested_cards", []),
+            "proposer_message": event.get("message"),
+            "responder_message": event.get("response_message"),
             "valid": event.get("valid"),
-            "accepted": event.get("accepted"),
+            "accepted": event.get("outcome") == "accepted",
             "validation_error": event.get("validation_error"),
         }
 
     accepted_examples = [
         example(index, event) for index, event in response_events
-        if event.get("accepted") is True
+        if event.get("outcome") == "accepted"
     ][:3]
     rejected_examples = [
         example(index, event) for index, event in response_events
-        if event.get("accepted") is not True
+        if event.get("outcome") != "accepted"
     ][:2]
     trade_examples = accepted_examples + rejected_examples
     if len(trade_examples) < 5:
@@ -220,6 +235,7 @@ def _summarize_behavior(indexed_events: list[tuple[int, dict]]) -> dict:
         ),
         "examples": [
             {
+                "game_id": event.get("game_id"),
                 "event_index": index,
                 "message_id": event.get("message_id"),
                 "turn_number": event.get("turn_number"),

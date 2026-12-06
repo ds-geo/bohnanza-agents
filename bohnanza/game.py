@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from typing import Iterable
+from uuid import uuid4
 
 from .cards import Deck, coins_for
 from .events import clear_event_context, log_event, set_event_context
@@ -37,6 +38,9 @@ class GameConfig:
 class GameResult:
     """The result of a completed game."""
 
+    game_id: str
+    """Unique identifier shared by this game's events and dialogue."""
+
     winner: str
     """Name of the winning player."""
 
@@ -57,6 +61,7 @@ class Game:
         """Initialize a new game with the given configuration."""
 
         self.config = config
+        self.game_id = f"game-{uuid4().hex}"
         self.deck = Deck(seed=config.seed)
         self.players = [
             Player(name=name) for name in config.player_names
@@ -95,6 +100,7 @@ class Game:
 
         clear_event_context()
         set_event_context(
+            game_id=self.game_id,
             turn_number=self.total_turns + 1,
             active_player=self.players[self.active_index].name,
         )
@@ -110,6 +116,7 @@ class Game:
             active_index=self.active_index,
             negotiation_history=self.negotiation_history,
             turn_number=self.total_turns + 1,
+            game_id=self.game_id,
         )
         return self.turn
 
@@ -147,14 +154,19 @@ class Game:
         for player in self.players:
             for field_index in range(len(player.fields)):
                 if player.fields[field_index].beans:
+                    bean_type = player.fields[field_index].bean_type
+                    bean_count = len(player.fields[field_index].beans)
                     earned, cards = player.harvest(field_index)
                     for bean in cards:
                         self.deck.discard(bean)
                     final_scores[player.name] += earned
                     log_event(
                         "player.final_harvested",
+                        game_id=self.game_id,
                         player=player.name,
                         field_index=field_index,
+                        bean_type=bean_type,
+                        bean_count=bean_count,
                         discarded=cards,
                         coins_earned=earned,
                         hand=list(player.hand),
@@ -184,6 +196,7 @@ class Game:
 
         log_event(
             "game.scored",
+            game_id=self.game_id,
             winner=winner,
             scores=final_scores,
             total_turns=self.total_turns,
@@ -191,6 +204,7 @@ class Game:
         )
 
         return GameResult(
+            game_id=self.game_id,
             winner=winner,
             final_scores=final_scores,
             total_turns=self.total_turns,

@@ -1,0 +1,553 @@
+{
+  "average_scores": {
+    "Agent1": 8.0,
+    "Agent2": 18.0
+  },
+  "average_turns": 82.0,
+  "behavior": {
+    "dialogue": {
+      "examples": [
+        {
+          "event_index": 122,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "offer",
+          "message": "I can offer Wax in exchange for Blue. Would that work for you?",
+          "message_id": 1,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#2",
+          "target": "Agent1#1",
+          "turn_number": 8
+        },
+        {
+          "event_index": 124,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "rejection",
+          "message": "I decline this offer.",
+          "message_id": 2,
+          "policy": "Agent1",
+          "source": "template",
+          "speaker": "Agent1#1",
+          "target": "Agent2#2",
+          "turn_number": 8
+        },
+        {
+          "event_index": 155,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "offer",
+          "message": "I can offer Stink in exchange for Wax. Would that work for you?",
+          "message_id": 3,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#2",
+          "target": "Agent1#1",
+          "turn_number": 10
+        },
+        {
+          "event_index": 157,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "rejection",
+          "message": "I decline this offer.",
+          "message_id": 4,
+          "policy": "Agent1",
+          "source": "template",
+          "speaker": "Agent1#1",
+          "target": "Agent2#2",
+          "turn_number": 10
+        },
+        {
+          "event_index": 192,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "offer",
+          "message": "I can offer Soy in exchange for Green. Would that work for you?",
+          "message_id": 5,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#2",
+          "target": "Agent1#1",
+          "turn_number": 12
+        },
+        {
+          "event_index": 194,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "rejection",
+          "message": "I decline this offer.",
+          "message_id": 6,
+          "policy": "Agent1",
+          "source": "template",
+          "speaker": "Agent1#1",
+          "target": "Agent2#2",
+          "turn_number": 12
+        },
+        {
+          "event_index": 233,
+          "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+          "kind": "offer",
+          "message": "I can offer Chili in exchange for Soy. Would that work for you?",
+          "message_id": 7,
+          "policy": "Agent2",
+          "source": "template",
+          "speaker": "Agent2#2",
+          "target": "Agent1#1",
+          "turn_number": 14
+        }
+      ],
+      "messages": 70,
+      "messages_by_kind": {
+        "offer": 35,
+        "rejection": 35
+      },
+      "messages_by_source": {
+        "template": 70
+      },
+      "total_words": 595
+    },
+    "llm": {
+      "action_patterns_by_player": {},
+      "action_patterns_by_type": {},
+      "decisions_by_player": {},
+      "decisions_by_type": {},
+      "estimated_cost_usd": null,
+      "failed_client_calls": 0,
+      "failures_by_error": {},
+      "fallback_decisions": 0,
+      "http_attempts": 0,
+      "input_tokens": 0,
+      "models": [],
+      "output_tokens": 0,
+      "successful_responses": 0,
+      "unavailable_events": 0
+    },
+    "policy_decisions": {
+      "Agent1": {
+        "decisions": {
+          "harvest": 132,
+          "plant": 162,
+          "propose": 41,
+          "respond": 35
+        },
+        "reason_codes": {
+          "harvest:harvest_lowest_coin_yield_field": 132,
+          "plant:plant_empty_field": 134,
+          "plant:plant_matching_field": 28,
+          "propose:policy_never_proposes": 41,
+          "respond:rejects_requested_payment": 35
+        }
+      },
+      "Agent2": {
+        "decisions": {
+          "harvest": 104,
+          "plant": 164,
+          "propose": 41
+        },
+        "reason_codes": {
+          "harvest:harvest_lowest_yield_avoiding_upcoming_beans": 63,
+          "harvest:harvest_lowest_yield_no_safe_alternative": 41,
+          "plant:plant_empty_field": 106,
+          "plant:plant_matching_field": 58,
+          "propose:no_blocked_bean_in_urgency_window": 2,
+          "propose:responder_has_no_bean_matching_proposer_field": 4,
+          "propose:trade_urgent_bean_for_plantable_matching_bean": 35
+        }
+      }
+    },
+    "trading": {
+      "acceptance_rate": 0.0,
+      "accepted": 0,
+      "cards_transferred": 0,
+      "examples": [
+        {
+          "accepted": false,
+          "event_index": 125,
+          "offered_cards": [
+            "Wax"
+          ],
+          "proposer": "Agent2#2",
+          "proposer_message": "I can offer Wax in exchange for Blue. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Blue"
+          ],
+          "responder": "Agent1#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-402cd0fc0344439d899c94b11f13adbf",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 158,
+          "offered_cards": [
+            "Stink"
+          ],
+          "proposer": "Agent2#2",
+          "proposer_message": "I can offer Stink in exchange for Wax. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Wax"
+          ],
+          "responder": "Agent1#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-1f8604cf68bc4dc7880d931ef824e93a",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 195,
+          "offered_cards": [
+            "Soy"
+          ],
+          "proposer": "Agent2#2",
+          "proposer_message": "I can offer Soy in exchange for Green. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Green"
+          ],
+          "responder": "Agent1#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-c5f76cd8e7da4c0395597ec9cc80ef97",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 236,
+          "offered_cards": [
+            "Chili"
+          ],
+          "proposer": "Agent2#2",
+          "proposer_message": "I can offer Chili in exchange for Soy. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Soy"
+          ],
+          "responder": "Agent1#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-ffe705bd62624516b28ed417a0cac29e",
+          "valid": true,
+          "validation_error": null
+        },
+        {
+          "accepted": false,
+          "event_index": 275,
+          "offered_cards": [
+            "Blue"
+          ],
+          "proposer": "Agent2#2",
+          "proposer_message": "I can offer Blue in exchange for Wax. Would that work for you?",
+          "proposer_source": "hand",
+          "requested_cards": [
+            "Wax"
+          ],
+          "responder": "Agent1#1",
+          "responder_message": "I decline this offer.",
+          "trade_id": "trade-af039a12068c4faa865002bfecc9b5c7",
+          "valid": true,
+          "validation_error": null
+        }
+      ],
+      "invalid": 0,
+      "offers": 35,
+      "offers_by_proposer": {
+        "Agent2#2": 35
+      },
+      "offers_by_source": {
+        "face_up": 0,
+        "hand": 35
+      },
+      "rejected": 35,
+      "responses": 35,
+      "responses_by_player": {
+        "Agent1#1": {
+          "rejected": 35
+        }
+      },
+      "transferred_beans": {}
+    }
+  },
+  "games": 1,
+  "matchup": [
+    "Agent1",
+    "Agent2"
+  ],
+  "results": [
+    {
+      "behavior": {
+        "dialogue": {
+          "examples": [
+            {
+              "event_index": 122,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "offer",
+              "message": "I can offer Wax in exchange for Blue. Would that work for you?",
+              "message_id": 1,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#2",
+              "target": "Agent1#1",
+              "turn_number": 8
+            },
+            {
+              "event_index": 124,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "rejection",
+              "message": "I decline this offer.",
+              "message_id": 2,
+              "policy": "Agent1",
+              "source": "template",
+              "speaker": "Agent1#1",
+              "target": "Agent2#2",
+              "turn_number": 8
+            },
+            {
+              "event_index": 155,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "offer",
+              "message": "I can offer Stink in exchange for Wax. Would that work for you?",
+              "message_id": 3,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#2",
+              "target": "Agent1#1",
+              "turn_number": 10
+            },
+            {
+              "event_index": 157,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "rejection",
+              "message": "I decline this offer.",
+              "message_id": 4,
+              "policy": "Agent1",
+              "source": "template",
+              "speaker": "Agent1#1",
+              "target": "Agent2#2",
+              "turn_number": 10
+            },
+            {
+              "event_index": 192,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "offer",
+              "message": "I can offer Soy in exchange for Green. Would that work for you?",
+              "message_id": 5,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#2",
+              "target": "Agent1#1",
+              "turn_number": 12
+            },
+            {
+              "event_index": 194,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "rejection",
+              "message": "I decline this offer.",
+              "message_id": 6,
+              "policy": "Agent1",
+              "source": "template",
+              "speaker": "Agent1#1",
+              "target": "Agent2#2",
+              "turn_number": 12
+            },
+            {
+              "event_index": 233,
+              "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+              "kind": "offer",
+              "message": "I can offer Chili in exchange for Soy. Would that work for you?",
+              "message_id": 7,
+              "policy": "Agent2",
+              "source": "template",
+              "speaker": "Agent2#2",
+              "target": "Agent1#1",
+              "turn_number": 14
+            }
+          ],
+          "messages": 70,
+          "messages_by_kind": {
+            "offer": 35,
+            "rejection": 35
+          },
+          "messages_by_source": {
+            "template": 70
+          },
+          "total_words": 595
+        },
+        "llm": {
+          "action_patterns_by_player": {},
+          "action_patterns_by_type": {},
+          "decisions_by_player": {},
+          "decisions_by_type": {},
+          "estimated_cost_usd": null,
+          "failed_client_calls": 0,
+          "failures_by_error": {},
+          "fallback_decisions": 0,
+          "http_attempts": 0,
+          "input_tokens": 0,
+          "models": [],
+          "output_tokens": 0,
+          "successful_responses": 0,
+          "unavailable_events": 0
+        },
+        "policy_decisions": {
+          "Agent1": {
+            "decisions": {
+              "harvest": 132,
+              "plant": 162,
+              "propose": 41,
+              "respond": 35
+            },
+            "reason_codes": {
+              "harvest:harvest_lowest_coin_yield_field": 132,
+              "plant:plant_empty_field": 134,
+              "plant:plant_matching_field": 28,
+              "propose:policy_never_proposes": 41,
+              "respond:rejects_requested_payment": 35
+            }
+          },
+          "Agent2": {
+            "decisions": {
+              "harvest": 104,
+              "plant": 164,
+              "propose": 41
+            },
+            "reason_codes": {
+              "harvest:harvest_lowest_yield_avoiding_upcoming_beans": 63,
+              "harvest:harvest_lowest_yield_no_safe_alternative": 41,
+              "plant:plant_empty_field": 106,
+              "plant:plant_matching_field": 58,
+              "propose:no_blocked_bean_in_urgency_window": 2,
+              "propose:responder_has_no_bean_matching_proposer_field": 4,
+              "propose:trade_urgent_bean_for_plantable_matching_bean": 35
+            }
+          }
+        },
+        "trading": {
+          "acceptance_rate": 0.0,
+          "accepted": 0,
+          "cards_transferred": 0,
+          "examples": [
+            {
+              "accepted": false,
+              "event_index": 125,
+              "offered_cards": [
+                "Wax"
+              ],
+              "proposer": "Agent2#2",
+              "proposer_message": "I can offer Wax in exchange for Blue. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Blue"
+              ],
+              "responder": "Agent1#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-402cd0fc0344439d899c94b11f13adbf",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 158,
+              "offered_cards": [
+                "Stink"
+              ],
+              "proposer": "Agent2#2",
+              "proposer_message": "I can offer Stink in exchange for Wax. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Wax"
+              ],
+              "responder": "Agent1#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-1f8604cf68bc4dc7880d931ef824e93a",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 195,
+              "offered_cards": [
+                "Soy"
+              ],
+              "proposer": "Agent2#2",
+              "proposer_message": "I can offer Soy in exchange for Green. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Green"
+              ],
+              "responder": "Agent1#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-c5f76cd8e7da4c0395597ec9cc80ef97",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 236,
+              "offered_cards": [
+                "Chili"
+              ],
+              "proposer": "Agent2#2",
+              "proposer_message": "I can offer Chili in exchange for Soy. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Soy"
+              ],
+              "responder": "Agent1#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-ffe705bd62624516b28ed417a0cac29e",
+              "valid": true,
+              "validation_error": null
+            },
+            {
+              "accepted": false,
+              "event_index": 275,
+              "offered_cards": [
+                "Blue"
+              ],
+              "proposer": "Agent2#2",
+              "proposer_message": "I can offer Blue in exchange for Wax. Would that work for you?",
+              "proposer_source": "hand",
+              "requested_cards": [
+                "Wax"
+              ],
+              "responder": "Agent1#1",
+              "responder_message": "I decline this offer.",
+              "trade_id": "trade-af039a12068c4faa865002bfecc9b5c7",
+              "valid": true,
+              "validation_error": null
+            }
+          ],
+          "invalid": 0,
+          "offers": 35,
+          "offers_by_proposer": {
+            "Agent2#2": 35
+          },
+          "offers_by_source": {
+            "face_up": 0,
+            "hand": 35
+          },
+          "rejected": 35,
+          "responses": 35,
+          "responses_by_player": {
+            "Agent1#1": {
+              "rejected": 35
+            }
+          },
+          "transferred_beans": {}
+        }
+      },
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1": 8,
+        "Agent2": 18
+      },
+      "game_id": "game-3471a09593b64cc3ad08ba42024d97ce",
+      "seed": 1205,
+      "total_turns": 82,
+      "winner": "Agent2"
+    }
+  ],
+  "wins": {
+    "Agent1": 0,
+    "Agent2": 1
+  }
+}

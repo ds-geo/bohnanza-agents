@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Iterable
+from uuid import uuid4
 
 from .events import log_event
 
@@ -53,7 +54,16 @@ class TradeOffer:
     response_message: str | None = None
     """Public natural-language response attached to this offer, if any."""
 
+    trade_id: str = field(init=False)
+    validation_error: str | None = field(default=None, init=False)
+    validation_valid: bool | None = field(default=None, init=False)
+    offered_cards: list[str] = field(default_factory=list, init=False)
+    requested_cards: list[str] = field(default_factory=list, init=False)
+    _proposal_logged: bool = field(default=False, init=False, repr=False)
+    _record_logged: bool = field(default=False, init=False, repr=False)
+
     def __post_init__(self) -> None:
+        self.trade_id = f"trade-{uuid4().hex}"
         if self.proposer == self.responder:
             raise ValueError("A trade must be between different players")
         if self.proposer < 0 or self.responder < 0:
@@ -66,8 +76,21 @@ class TradeOffer:
             raise ValueError("Proposer card indices must be unique")
         if len(set(self.responder_gives)) != len(self.responder_gives):
             raise ValueError("Responder card indices must be unique")
+
+    def log_proposal(
+        self,
+        *,
+        proposer_hand: list[str] | None = None,
+        responder_hand: list[str] | None = None,
+        face_up: list[str] | None = None,
+    ) -> None:
+        """Log the proposal once, with the card ordering used to validate indices."""
+        if self._proposal_logged:
+            return
+        self._proposal_logged = True
         log_event(
-            "trade.offered",
+            "trade.proposed",
+            trade_id=self.trade_id,
             proposer=self.proposer,
             responder=self.responder,
             proposer_gives=self.proposer_gives,
@@ -75,6 +98,11 @@ class TradeOffer:
             proposer_face_up=self.proposer_face_up,
             counter=self.counter_to is not None,
             message=self.message,
+            proposer_hand=proposer_hand,
+            responder_hand=responder_hand,
+            face_up=list(face_up) if face_up is not None else None,
+            offered_cards=self.offered_cards,
+            requested_cards=self.requested_cards,
         )
 
     def is_empty(self) -> bool:
@@ -93,7 +121,6 @@ class TradeOffer:
         if self.status is not TradeStatus.PENDING:
             raise ValueError(f"Cannot accept a trade with status {self.status}")
         self.status = TradeStatus.ACCEPTED
-        self._log_status("trade.accepted")
 
     def reject(self) -> None:
         """Mark this offer as rejected."""
@@ -101,7 +128,6 @@ class TradeOffer:
         if self.status is not TradeStatus.PENDING:
             raise ValueError(f"Cannot reject a trade with status {self.status}")
         self.status = TradeStatus.REJECTED
-        self._log_status("trade.rejected")
 
     def counter(self, new_offer: TradeOffer) -> None:
         """Replace this offer with a counter-offer."""
@@ -110,19 +136,30 @@ class TradeOffer:
             raise ValueError(f"Cannot counter a trade with status {self.status}")
         self.status = TradeStatus.COUNTERED
         new_offer.counter_to = self
-        self._log_status("trade.countered")
 
-    def _log_status(self, event: str) -> None:
+    def log_record(self, transfers: list[dict[str, object]] | None = None) -> None:
+        """Emit the single canonical outcome record for this proposal."""
+        if self._record_logged:
+            return
+        if not self._proposal_logged:
+            self.log_proposal()
+        self._record_logged = True
         log_event(
-            event,
+            "trade.record",
+            trade_id=self.trade_id,
+            outcome=self.status.value,
+            validation_error=self.validation_error,
             proposer=self.proposer,
             responder=self.responder,
             proposer_gives=self.proposer_gives,
             responder_gives=self.responder_gives,
             proposer_face_up=self.proposer_face_up,
-            status=self.status.value,
+            valid=self.validation_valid,
+            offered_cards=self.offered_cards,
+            requested_cards=self.requested_cards,
             message=self.message,
             response_message=self.response_message,
+            transfers=transfers or [],
         )
 
 

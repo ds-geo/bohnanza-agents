@@ -19,7 +19,6 @@ from bohnanza import (
     Agent2,
     TradeValidator,
     Turn,
-    TurnPhase,
     coins_for,
 )
 
@@ -380,6 +379,32 @@ class TestGameIntegration:
 class TestStructuredLogging:
     """Structured events are valid JSON and include game state details."""
 
+    def test_dialogue_message_has_game_and_turn_identity(self, caplog):
+        caplog.set_level(logging.INFO, logger="bohnanza.events")
+        game = Game(GameConfig(player_names=["Alice", "Bob"], seed=9))
+        turn = game.start_turn()
+        turn.plant_from_hand(0)
+        turn.end_plant_phase()
+
+        message = turn.add_negotiation_message(
+            0,
+            "I can trade Blue.",
+            target_index=1,
+            kind="offer",
+            source="template",
+            policy="Agent2",
+        )
+
+        events = [json.loads(record.message) for record in caplog.records]
+        dialogue_event = next(e for e in events if e["event"] == "negotiation.message")
+        assert message["game_id"] == game.game_id
+        assert dialogue_event["game_id"] == game.game_id
+        assert dialogue_event["turn_number"] == 1
+        assert dialogue_event["speaker"] == "Alice"
+        assert dialogue_event["target"] == "Bob"
+        assert dialogue_event["kind"] == "offer"
+        assert dialogue_event["source"] == "template"
+
     def test_offer_status_and_player_state_are_json_logged(self, caplog):
         caplog.set_level(logging.INFO, logger="bohnanza.events")
         players = [
@@ -394,21 +419,31 @@ class TestStructuredLogging:
             proposer_gives=[0],
             responder_gives=[0],
         )
+        accepted.log_proposal()
         accepted.accept()
+        accepted.log_record()
         rejected = TradeOffer(proposer=1, responder=0, proposer_gives=[0])
+        rejected.log_proposal()
         rejected.reject()
+        rejected.log_record()
         turn.plant_from_hand(0)
 
         events = [json.loads(record.message) for record in caplog.records]
         event_names = [event["event"] for event in events]
         assert event_names == [
-            "trade.offered",
-            "trade.accepted",
-            "trade.offered",
-            "trade.rejected",
+            "trade.proposed",
+            "trade.record",
+            "trade.proposed",
+            "trade.record",
             "player.planted",
         ]
         planted = events[-1]
+        proposed = [event for event in events if event["event"] == "trade.proposed"]
+        records = [event for event in events if event["event"] == "trade.record"]
+        assert proposed[0]["trade_id"] == records[0]["trade_id"]
+        assert records[0]["outcome"] == "accepted"
+        assert proposed[1]["trade_id"] == records[1]["trade_id"]
+        assert records[1]["outcome"] == "rejected"
         assert planted["player"] == "Alice"
         assert planted["hand"] == []
         assert planted["fields"][0]["beans"] == ["Blue"]

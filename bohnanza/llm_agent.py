@@ -535,7 +535,7 @@ class LLMAgent(Agent):
         message: str | None = None,
     ) -> TradeOffer | None:
         """Validate an offer payload before building it, so rejected shapes
-        never reach the ``trade.offered`` event stream."""
+        never reach the ``trade.proposed`` event stream."""
 
         if action.get("pass"):
             return None

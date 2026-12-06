@@ -46,10 +46,15 @@ def _event_counts(log_path: Path, start: int) -> Counter:
             except json.JSONDecodeError:
                 continue
             counts[event["event"]] += 1
-            if event["event"] == "trade.responded":
+            if event["event"] == "trade.responded":  # legacy event format
                 if not event.get("valid"):
                     counts["trade.invalid"] += 1
                 elif event.get("accepted"):
+                    counts["trade.accepted"] += 1
+            elif event["event"] == "trade.record":
+                if event.get("valid") is False:
+                    counts["trade.invalid"] += 1
+                elif event.get("outcome") == "accepted":
                     counts["trade.accepted"] += 1
     return counts
 

@@ -10,6 +10,8 @@ failure rather than a slow, billable one.
 import json
 import logging
 import re
+import socket
+from urllib.error import URLError
 
 import pytest
 
@@ -17,7 +19,13 @@ from bohnanza import llm, llm_agent
 from bohnanza.agents import RuleBasedAgent, StrategicPolicyAgent
 from bohnanza.cards import Deck
 from bohnanza.events import configure_json_logging, disable_json_logging
-from bohnanza.llm import LLMClient, LLMConfig, LLMResponse
+from bohnanza.llm import (
+    CompatibleHTTPTransport,
+    LLMClient,
+    LLMConfig,
+    LLMResponse,
+    RetryableLLMError,
+)
 from bohnanza.llm_agent import Agent3, Agent4
 from bohnanza.player import BeanField, Player
 from bohnanza.sim import AGENT_TYPES, play_game, run_batch
@@ -160,6 +168,26 @@ class TestMissingConfig:
         )
 
 
+class TestHTTPTransportDiagnostics:
+    def test_network_error_preserves_dns_reason_without_secrets(self, monkeypatch):
+        monkeypatch.setenv("TEST_LLM_KEY", "do-not-log-this")
+
+        def fail_request(*args, **kwargs):
+            raise URLError(socket.gaierror(-3, "Temporary failure in name resolution"))
+
+        monkeypatch.setattr(llm, "urlopen", fail_request)
+        transport = CompatibleHTTPTransport(
+            api_key_env="TEST_LLM_KEY",
+            base_url="https://provider.example/v1",
+        )
+        with pytest.raises(RetryableLLMError, match="Temporary failure in name resolution") as exc:
+            transport.complete(
+                "test prompt", model="test", timeout_seconds=1,
+                max_output_tokens=1,
+            )
+        assert "do-not-log-this" not in str(exc.value)
+
+
 class TestAgent3CallsModelOnlyToTrade:
     """Agent 3's planting and harvesting stay with the hand-crafted policy."""
 
@@ -198,6 +226,16 @@ class TestGamesWithoutAPICalls:
     def test_batch_completes(self, mock_llm):
         summary = run_batch(["Agent4", "Agent2"], games=2, seed=3)
         assert summary.games == 2
+        assert sum(summary.wins.values()) == 2
+
+    def test_mirror_matchup_keeps_seat_scores_separate(self):
+        result = play_game(["Agent2", "Agent2"], seed=17)
+        assert set(result.final_scores) == {"Agent2#1", "Agent2#2"}
+        assert result.winner in result.final_scores
+
+        summary = run_batch(["Agent2", "Agent2"], games=2, seed=17)
+        assert set(summary.wins) == {"Agent2#1", "Agent2#2"}
+        assert set(summary.average_scores) == {"Agent2#1", "Agent2#2"}
         assert sum(summary.wins.values()) == 2
 
     def test_same_seed_gives_the_same_result(self, mock_llm):

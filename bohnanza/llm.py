@@ -263,7 +263,12 @@ class CompatibleHTTPTransport:
                 f"LLM provider returned {diagnostic}"
             ) from exc
         except (URLError, TimeoutError, socket.timeout) as exc:
-            raise RetryableLLMError(type(exc).__name__) from exc
+            reason = exc.reason if isinstance(exc, URLError) else exc
+            reason_text = str(reason).replace(self._api_key, "[redacted]")[:240]
+            diagnostic = type(exc).__name__
+            if reason_text:
+                diagnostic += f": {type(reason).__name__}: {reason_text}"
+            raise RetryableLLMError(diagnostic) from exc
 
         try:
             text = body["choices"][0]["message"]["content"]
