@@ -30,6 +30,7 @@ from bohnanza import (
     play_game,
 )
 from bohnanza.llm import _dotenv_value
+from bohnanza.sim import _result_labels
 
 
 def _setting(name: str) -> str | None:
@@ -98,7 +99,9 @@ def main() -> None:
         budget=budget,
     )
     llm = LLMAgent(client)
-    matchup = [type(llm).__name__, args.opponent]
+    # Seat-qualified labels (e.g. LLMAgent#1/#2) when both seats share a name,
+    # matching the labels play_game puts in final_scores.
+    matchup = _result_labels([type(llm).__name__, args.opponent])
 
     games = []
     for offset in range(args.games):
