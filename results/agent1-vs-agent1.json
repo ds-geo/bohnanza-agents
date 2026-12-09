@@ -1,0 +1,238 @@
+{
+  "average_scores": {
+    "Agent1#1": 8.9,
+    "Agent1#2": 8.3
+  },
+  "average_turns": 86.15,
+  "games": 20,
+  "matchup": [
+    "Agent1",
+    "Agent1"
+  ],
+  "results": [
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 11,
+        "Agent1#2": 9
+      },
+      "game_id": "game-a4c58b138dfb4f5ea7b7f5108dec6b9a",
+      "seed": 501,
+      "total_turns": 89,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 8,
+        "Agent1#2": 11
+      },
+      "game_id": "game-cc04c1bbb16446bba55a2dbb875793f5",
+      "seed": 502,
+      "total_turns": 97,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 7,
+        "Agent1#2": 8
+      },
+      "game_id": "game-cc913d0f8de34da189d1af8b582bebd1",
+      "seed": 503,
+      "total_turns": 87,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 6,
+        "Agent1#2": 12
+      },
+      "game_id": "game-6686ae4709804dedbeffa10fee6285c9",
+      "seed": 504,
+      "total_turns": 86,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 7,
+        "Agent1#2": 7
+      },
+      "game_id": "game-55dbbb5433e94b3fab6e7135f2a03740",
+      "seed": 505,
+      "total_turns": 90,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 7,
+        "Agent1#2": 8
+      },
+      "game_id": "game-bdbda379992d48e8b58327716d2e3846",
+      "seed": 506,
+      "total_turns": 86,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 5,
+        "Agent1#2": 8
+      },
+      "game_id": "game-995d904918ce4bacb13c31962f80325e",
+      "seed": 507,
+      "total_turns": 99,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 8,
+        "Agent1#2": 8
+      },
+      "game_id": "game-f89fa6ecf580464ca4e41331076e3b76",
+      "seed": 508,
+      "total_turns": 81,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 9,
+        "Agent1#2": 10
+      },
+      "game_id": "game-f8345cb9beee499abf7a17a3ab81eca1",
+      "seed": 509,
+      "total_turns": 81,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 9,
+        "Agent1#2": 5
+      },
+      "game_id": "game-8e0ed3cc0e7340c5b3aff42d80effbee",
+      "seed": 510,
+      "total_turns": 98,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 4,
+      "final_scores": {
+        "Agent1#1": 10,
+        "Agent1#2": 7
+      },
+      "game_id": "game-b072bf8f97004da19c02fe81a57c77a6",
+      "seed": 511,
+      "total_turns": 78,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 7,
+        "Agent1#2": 8
+      },
+      "game_id": "game-cbf45c1fea3c4c30b97e09c472b925df",
+      "seed": 512,
+      "total_turns": 92,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 7,
+        "Agent1#2": 10
+      },
+      "game_id": "game-c72975b6df4e4a118e47b519c3dc422d",
+      "seed": 513,
+      "total_turns": 89,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 4,
+      "final_scores": {
+        "Agent1#1": 13,
+        "Agent1#2": 8
+      },
+      "game_id": "game-e1d70b483fa7491cabb186421b7b7afe",
+      "seed": 514,
+      "total_turns": 75,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 11,
+        "Agent1#2": 8
+      },
+      "game_id": "game-50db4032f3fd489aa8c520d9b0245c3d",
+      "seed": 515,
+      "total_turns": 79,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 12,
+        "Agent1#2": 8
+      },
+      "game_id": "game-9ddf32fc013c41e4874a9ef6d62e7269",
+      "seed": 516,
+      "total_turns": 77,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 12,
+        "Agent1#2": 9
+      },
+      "game_id": "game-1dd63547300b482bb9ff38996a580877",
+      "seed": 517,
+      "total_turns": 83,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 3,
+      "final_scores": {
+        "Agent1#1": 6,
+        "Agent1#2": 7
+      },
+      "game_id": "game-c9f03f941bb841b68aa8bed63be0d080",
+      "seed": 518,
+      "total_turns": 92,
+      "winner": "Agent1#2"
+    },
+    {
+      "deck_exhaustions": 4,
+      "final_scores": {
+        "Agent1#1": 9,
+        "Agent1#2": 6
+      },
+      "game_id": "game-9b256e17578e4bf38d4147aa5596f7c1",
+      "seed": 519,
+      "total_turns": 91,
+      "winner": "Agent1#1"
+    },
+    {
+      "deck_exhaustions": 4,
+      "final_scores": {
+        "Agent1#1": 14,
+        "Agent1#2": 9
+      },
+      "game_id": "game-97bebc0547204307a1270224ef89b255",
+      "seed": 520,
+      "total_turns": 73,
+      "winner": "Agent1#1"
+    }
+  ],
+  "wins": {
+    "Agent1#1": 11,
+    "Agent1#2": 9
+  }
+}

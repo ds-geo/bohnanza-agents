@@ -1,0 +1,50 @@
+{
+  "average_cost_per_game_usd": null,
+  "average_llm_calls": 145,
+  "average_llm_fallbacks": 279,
+  "average_scores": {
+    "Agent2": 24,
+    "LLMAgent": 15
+  },
+  "budget": {
+    "calls": 145,
+    "exhausted": false,
+    "max_calls": 500,
+    "max_cost_usd": null,
+    "spent_usd": 0.0
+  },
+  "games": 1,
+  "matchup": [
+    "LLMAgent",
+    "Agent2"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "note": "Partial LLM game: shared-key quota exhausted mid-game. 145 real calls, 279 fallbacks. Treat as indicative only.",
+  "results": [
+    {
+      "deck_exhaustions": 4,
+      "estimated_cost_usd": null,
+      "final_scores": {
+        "Agent2": 24,
+        "LLMAgent": 15
+      },
+      "input_tokens": 70839,
+      "invalid_offers": 0,
+      "llm_calls": 145,
+      "llm_decisions": 145,
+      "llm_failed_calls": 6,
+      "llm_fallbacks": 279,
+      "output_tokens": 2038,
+      "seed": 201,
+      "total_turns": 94,
+      "trades_accepted": 18,
+      "winner": "Agent2"
+    }
+  ],
+  "total_estimated_cost_usd": null,
+  "total_input_tokens": 70839,
+  "total_output_tokens": 2038,
+  "wins": {
+    "Agent2": 1
+  }
+}
