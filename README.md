@@ -3,29 +3,61 @@
 ## Play as a human
 
 `scripts/play.py` puts a person in one seat and the built-in policies in the
-others. There is nothing to install: it needs only Python 3.10 or newer, run
-from the repository root.
+others. You need **Python 3.10 or newer** and a shell whose current directory
+is the repository root. There is no separate package install for the game
+itself.
+
+**Check your Python first.** If this prints 3.10 or higher, you are set:
 
 ```sh
-python3 scripts/play.py
+python3 --version
 ```
 
-Use `python3` rather than `python`, which on many machines is an older version
-that cannot run the engine. The script checks the version and says so instead
-of failing obscurely.
-
-It asks for your name and your opponents, then plays. To skip the questions:
+On **Anaconda or Miniconda**, the default `(base)` environment often ships
+Python 3.9 for both `python` and `python3`, so `python3 scripts/play.py` will
+refuse to start even though the command name looks right. Use a 3.10+ interpreter
+instead of upgrading your whole system Python:
 
 ```sh
-python3 scripts/play.py --name Annie --opponents Agent2 --tester-id t1
+# one-time: a dedicated env (recommended for testers on conda)
+conda create -n bohnanza python=3.12 -y
+conda activate bohnanza
+
+python scripts/play.py
+```
+
+If you already have Python 3.10+ on your PATH (for example `python3.12`), you
+can use a local virtual environment in the repo (`.venv` is not committed):
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python scripts/play.py
+```
+
+Or call the venv interpreter directly without activating:
+
+```sh
+.venv/bin/python scripts/play.py
+```
+
+The play script checks the version up front and prints a short message instead
+of failing inside the engine.
+
+It asks for your name and how many opponents you want (one to three), then
+which agent sits in each seat, then plays. To skip the questions
+(use the same `python` or `.venv/bin/python` that passed the version check):
+
+```sh
+python scripts/play.py --name Annie --opponents Agent2 --tester-id t1
 ```
 
 Games are short by default, ending after 12 turns per seat, which takes about
 15 minutes. Use `--full` for a whole game, which runs 80 turns or more, or
 `--max-turns N` to pick a limit. A turn limit is what shortens a game: the
-discard pile is reshuffled until both piles run dry, so all three deck
-exhaustions land within a few turns of each other and `--max-deck-exhaustions`
-would barely help.
+engine's usual end condition, three passes through the deck, arrives within a
+few turns of each other whichever way you set it, so lowering that count would
+barely shorten a game.
 
 ### The turn, step by step
 
@@ -87,8 +119,9 @@ choose no cards. These words work at any prompt:
 | `board` | redraw the board |
 | `quit`, `q` | abandon the game, keeping the log |
 
-Planting and harvesting only ask when there is a real choice; with one legal
-field the game says which field it used and moves on.
+Choosing a field only prompts when there is a real choice; with one legal
+field the game says which field it used and moves on. The optional second plant
+is always asked, because skipping it is your decision.
 
 ### Proposing and answering trades
 
@@ -138,7 +171,7 @@ is written, so quitting or interrupting a game still leaves a readable log, and
 the same tools apply:
 
 ```sh
-python3 scripts/check_game_log.py results/human/annie-20261210T184500Z.jsonl
+python scripts/check_game_log.py results/human/Annie-20261210T184500Z.jsonl
 ```
 
 Human games are identifiable in the log: `game.started` records
