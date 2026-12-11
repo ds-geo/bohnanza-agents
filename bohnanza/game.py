@@ -25,6 +25,15 @@ class GameConfig:
     max_deck_exhaustions: int = 3
     """Number of times the deck can be exhausted before the game ends."""
 
+    max_turns: int | None = None
+    """Optional turn limit, which ends the game early when it is reached.
+
+    The deck is reshuffled from the discard pile until both piles run dry, so
+    the three exhaustions arrive within a few turns of each other at the very
+    end of a game. Lowering ``max_deck_exhaustions`` therefore barely shortens
+    a game; a turn limit is what bounds how long a session takes.
+    """
+
     def __post_init__(self) -> None:
         if len(self.player_names) < 2:
             raise ValueError("Bohnanza requires at least 2 players")
@@ -32,6 +41,8 @@ class GameConfig:
             raise ValueError("Bohnanza supports at most 7 players")
         if len(set(self.player_names)) != len(self.player_names):
             raise ValueError("Player names must be unique")
+        if self.max_turns is not None and self.max_turns < 1:
+            raise ValueError("max_turns must be at least 1")
 
 
 @dataclass
@@ -134,13 +145,18 @@ class Game:
         clear_event_context()
 
         # Check for game end
-        if self.deck.times_exhausted >= self.config.max_deck_exhaustions:
+        if self.check_game_over():
             self.is_over = True
 
     def check_game_over(self) -> bool:
-        """Check if the game should end based on deck exhaustion."""
+        """Check if the game should end from deck exhaustion or a turn limit."""
 
-        return self.deck.times_exhausted >= self.config.max_deck_exhaustions
+        if self.deck.times_exhausted >= self.config.max_deck_exhaustions:
+            return True
+        return (
+            self.config.max_turns is not None
+            and self.total_turns >= self.config.max_turns
+        )
 
     def finalize(self) -> GameResult:
         """Harvest all remaining fields and compute final scores."""

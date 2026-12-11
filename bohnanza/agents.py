@@ -26,6 +26,43 @@ def _is_blocked(player: Player, bean: str) -> bool:
     return player.needs_harvest_to_plant(bean)
 
 
+def plantable_for_free(player: Player, beans: list[str]) -> bool:
+    """Whether every bean fits now or after harvests that forfeit no coins.
+
+    The player is never mutated: the field contents that planting would change
+    are tracked separately, so callers can test a hypothetical set of cards.
+    """
+
+    types: list[str | None] = [bean_field.bean_type for bean_field in player.fields]
+    counts = [len(bean_field.beans) for bean_field in player.fields]
+
+    for bean in beans:
+        matching = next((i for i, t in enumerate(types) if t == bean), None)
+        if matching is not None:
+            counts[matching] += 1
+            continue
+        empty = next((i for i, t in enumerate(types) if t is None), None)
+        if empty is not None:
+            types[empty] = bean
+            counts[empty] = 1
+            continue
+        # No room: a field must be cleared, and only a field that has not yet
+        # earned a coin can be cleared for free.
+        free = next(
+            (
+                i
+                for i, t in enumerate(types)
+                if t is not None and coins_for(t, counts[i]) == 0
+            ),
+            None,
+        )
+        if free is None:
+            return False
+        types[free] = bean
+        counts[free] = 1
+    return True
+
+
 def _urgency_score(player: Player, hand: list[str] | None = None) -> int:
     """Sum of front-window weights for hand cards that are currently blocked.
 
@@ -100,6 +137,35 @@ class Agent(ABC):
     @abstractmethod
     def harvest(self, player: Player) -> int | None:
         """Choose a field to harvest, or return ``None`` if none should be."""
+
+    def wants_second_plant(self, player: Player) -> bool:
+        """Whether to plant the optional second card from the hand.
+
+        The rules make only the first card compulsory. Planting both is the
+        established behaviour of every rule-based and LLM policy, so the
+        default keeps their recorded results reproducible; a human seat
+        answers for itself.
+        """
+
+        return True
+
+    def begin_turn(self, turn: Turn) -> None:
+        """Observe the start of a turn, including turns of other players.
+
+        Policies that decide from the state passed to each method need nothing
+        here; interactive agents use it to track the current turn and to show
+        the player what is happening between their own moves.
+        """
+
+    def notify(self, message: str) -> None:
+        """Observe a public event, such as a trade resolved between others."""
+
+    def notify_phase(self, turn: Turn, phase: str) -> None:
+        """Observe the turn entering a phase.
+
+        The phases arrive in the order they are played: ``plant``, ``trade``,
+        ``plant_received``, ``draw``.
+        """
 
 
 class RuleBasedAgent(Agent):
@@ -427,38 +493,7 @@ class StrategicPolicyAgent(RuleBasedAgent):
     def _plantable_for_free(player: Player, beans: list[str]) -> bool:
         """Whether every bean fits now or after harvests that forfeit no coins."""
 
-        # Track the field contents that planting would change, without mutating
-        # the player.
-        types: list[str | None] = [
-            bean_field.bean_type for bean_field in player.fields
-        ]
-        counts = [len(bean_field.beans) for bean_field in player.fields]
-
-        for bean in beans:
-            matching = next((i for i, t in enumerate(types) if t == bean), None)
-            if matching is not None:
-                counts[matching] += 1
-                continue
-            empty = next((i for i, t in enumerate(types) if t is None), None)
-            if empty is not None:
-                types[empty] = bean
-                counts[empty] = 1
-                continue
-            # No room: a field must be cleared, and only a field that has not
-            # yet earned a coin can be cleared for free.
-            free = next(
-                (
-                    i
-                    for i, t in enumerate(types)
-                    if t is not None and coins_for(t, counts[i]) == 0
-                ),
-                None,
-            )
-            if free is None:
-                return False
-            types[free] = bean
-            counts[free] = 1
-        return True
+        return plantable_for_free(player, beans)
 
 
 # Short aliases make the policies convenient to select in game setups.

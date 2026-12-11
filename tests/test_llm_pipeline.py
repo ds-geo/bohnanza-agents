@@ -129,7 +129,9 @@ class TestRegistration:
     """The LLM policies are selectable by name like the hand-crafted ones."""
 
     def test_agent_names(self):
-        assert set(AGENT_TYPES) == {"Agent1", "Agent2", "Agent3", "Agent4"}
+        assert set(AGENT_TYPES) == {
+            "Agent1", "Agent2", "Agent3", "Agent4",
+        }
 
     def test_agent4_fallback_is_agent1(self):
         assert isinstance(Agent4(mock_client(MockTransport())).fallback, RuleBasedAgent)

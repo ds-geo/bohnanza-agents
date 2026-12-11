@@ -330,6 +330,18 @@ class LLMAgent(Agent):
         self._consecutive_provider_failures = 0
         self._api_unavailable: LLMQuotaError | RetryableLLMError | None = None
 
+    @property
+    def api_unavailable(self) -> str | None:
+        """Why the agent stopped calling the model, or ``None`` while it works.
+
+        Once the provider reports an exhausted quota or fails twice in a row,
+        every later decision comes from ``fallback``. A caller showing a game
+        to a person can read this to say so out loud, instead of letting a
+        rule-based policy masquerade as the model.
+        """
+
+        return None if self._api_unavailable is None else str(self._api_unavailable)
+
     def plant(self, player: Player, bean: str) -> int:
         context: dict = {}
         try:

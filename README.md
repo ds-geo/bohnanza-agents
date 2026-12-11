@@ -1,5 +1,160 @@
 # bohnanza-agents
 
+## Play as a human
+
+`scripts/play.py` puts a person in one seat and the built-in policies in the
+others. There is nothing to install: it needs only Python 3.10 or newer, run
+from the repository root.
+
+```sh
+python3 scripts/play.py
+```
+
+Use `python3` rather than `python`, which on many machines is an older version
+that cannot run the engine. The script checks the version and says so instead
+of failing obscurely.
+
+It asks for your name and your opponents, then plays. To skip the questions:
+
+```sh
+python3 scripts/play.py --name Annie --opponents Agent2 --tester-id t1
+```
+
+Games are short by default, ending after 12 turns per seat, which takes about
+15 minutes. Use `--full` for a whole game, which runs 80 turns or more, or
+`--max-turns N` to pick a limit. A turn limit is what shortens a game: the
+discard pile is reshuffled until both piles run dry, so all three deck
+exhaustions land within a few turns of each other and `--max-deck-exhaustions`
+would barely help.
+
+### The turn, step by step
+
+A banner names each phase as the turn reaches it, so the order of play is
+always on screen:
+
+```
+--------------- turn 1 - your turn - 1. PLANT FROM HAND ----------------
+  (the front card of the hand must be planted; the second is optional)
+```
+
+1. **Plant from hand.** The front card is compulsory. You are then asked
+   whether to plant the next one as well, which the rules leave optional;
+   answering no keeps it at the front of your hand for next turn.
+2. **Trade.** Two cards are turned face up, then you are asked once per
+   opponent whether to offer them a trade.
+3. **Plant what you received.** Cards from trades and the face-up cards nobody
+   took are planted, and the prompt says which they are and how many are left.
+4. **Draw and end turn.** Three cards go on the back of your hand.
+
+Opponents' moves are reported as they happen, each on a `-` line, so a turn you
+are not playing is no longer silent:
+
+```
+    - Agent2#2 planted Stink in field 0.
+    - Agent2#2 harvested field 0 (2 Stink) for 0 coins.
+    - Agent2#2 offered Soy to Annie#1 for Stink: accepted.
+    - Agent2#2 drew 3 cards to the back of the hand.
+```
+
+### Reading the screen
+
+Each step reprints the board: every player's fields with what they would pay if
+harvested now, both hands, the face-up cards, and the recent table talk. Your
+own seat is listed first. Hands are public in Bohnanza, so you can read your
+opponents' hands.
+
+Every card carries the two numbers that decide what it is worth to you:
+
+```
+      0: Chili       [18 | 3->1c 6->2c 8->3c 9->4c]  <- next to plant
+```
+
+That is hand position 0, a Chili, 18 of which are in the 130-card deck, and a
+field of Chili pays 1 coin at 3 cards, 2 at 6, 3 at 8 and 4 at 9. The deck
+count is the bean's rarity: a plentiful bean is easy to collect, while a rare
+one may never fill a field, which is why the rare beans pay out after only a
+few cards. A legend at the foot of every board repeats the format.
+
+Every prompt lists its accepted answers in brackets, such as `[y/n/d]` or
+`[0/1]`. Cards are numbered from zero, and card-number prompts take several
+numbers separated by spaces or commas (`0 2` or `0,2`); press Enter alone to
+choose no cards. These words work at any prompt:
+
+| word | effect |
+| --- | --- |
+| `help`, `?` | list the commands and how to answer |
+| `rules` | show the one-screen rules summary |
+| `board` | redraw the board |
+| `quit`, `q` | abandon the game, keeping the log |
+
+Planting and harvesting only ask when there is a real choice; with one legal
+field the game says which field it used and moves on.
+
+### Proposing and answering trades
+
+On your turn you are asked once per opponent whether to offer them a trade.
+Answer `d` for done to skip the remaining opponents this turn. Saying yes walks
+through a short menu:
+
+1. give cards from your hand or from the face-up cards
+2. the card numbers you give away, or Enter for none
+3. the card numbers you want from their hand, or Enter for none
+4. a confirmation, where `e` edits the offer and `c` cancels it
+5. an optional public message, which other players see
+
+Giving cards away for nothing is allowed, and the offer is re-checked against
+the rules before it is sent, so an illegal offer is explained rather than
+accepted. When an opponent offers you a trade you see what each side gives and
+whether you could plant what you receive without forfeiting coins, then answer
+`a` to accept or `r` to reject. Every trade is reported once it resolves,
+including your own, so you always learn whether an offer was taken.
+
+This version keeps to the trades the engine already supports: you propose on
+your own turn and answer offers made to you. There are no counter-offers, and
+players other than the active one do not propose.
+
+### Opponents
+
+| name | behaviour |
+| --- | --- |
+| `Agent1` | never proposes a trade and accepts only cards it can plant for free |
+| `Agent2` | trades away beans stuck near the front of its hand |
+| `Agent3` | uses a language model to negotiate; plants and harvests as Agent2 |
+| `Agent4` | uses a language model for every decision |
+
+`Agent3` and `Agent4` need a configured provider key, model, and API base URL
+(see [LLM client setup](#llm-client-setup)). Choosing either one makes the
+script test the model with a single call before the game starts and report
+whether it answered, because an agent whose provider fails falls back to
+rule-based play for the rest of the game. If that happens mid-game the script
+says so rather than letting a rule-based policy pass for the model. Model calls
+are capped with `--budget-calls` (400 by default) and optionally `--budget-usd`.
+
+### Logs and the post-game survey
+
+Every session writes the same JSONL events as the self-play batches, by default
+to `results/human/<tester-id>-<timestamp>.jsonl`. Each record is flushed as it
+is written, so quitting or interrupting a game still leaves a readable log, and
+the same tools apply:
+
+```sh
+python3 scripts/check_game_log.py results/human/annie-20261210T184500Z.jsonl
+```
+
+Human games are identifiable in the log: `game.started` records
+`"policies": ["Human", "Agent2"]` alongside the seat labels, and a
+`human.session` event carries the tester ID, seat, opponents, seed, and turn
+limit. Messages you type during a trade are logged with `"source": "human"`,
+next to the `llm` and `template` messages from the other policies.
+
+After the game five short questions ask how fair and how exploitable the
+opponents felt and whether anything looked buggy or strange. The answers are
+stored as a `human.survey` event in the same log, so they sit beside the game
+they describe. Use `--no-survey` to skip them.
+
+The default seed is fixed, so every tester meets the same opening hands; pass
+`--seed` to vary it. Use `--seat` to sit somewhere other than first.
+
 ## Game logs
 
 The repo keeps the compact 100-game Agent1 vs Agent2 summary at
@@ -106,8 +261,8 @@ python scripts/summarize_batch.py --agents Agent4 Agent2 --games 1 --seed 43 \
   --output results/agent4-vs-agent2.json
 ```
 
-Agent1 vs Agent2 needs no API configuration. For any matchup containing
-Agent3 or Agent4, first configure a working provider key, model, and API base
+Matchups among Agent1 and Agent2 need no API configuration. For any
+matchup containing Agent3 or Agent4, first configure a provider key, model, and API base
 URL in `.env` (see [LLM client setup](#llm-client-setup)). Agent3 uses the model
 for proposing and answering trades; Agent4 uses it for every decision and can
 make several calls per turn.
