@@ -346,6 +346,94 @@ budget to its `LLMAgent` client; a separate built-in LLM opponent uses its own
 client unless both clients are explicitly given the same `LLMBudget` object in
 Python.
 
+### Round-robin tournament
+
+`scripts/run_tournament.py` plays every pairing of the four agents. Each
+pairing is a set of two-player games, and the seat order is randomized: half
+the games seat the first agent on the left and half on the right, so a seat
+advantage cannot be mistaken for a policy advantage. The matchups that make no
+model calls, Agent1 against Agent2, run offline:
+
+```sh
+python scripts/run_tournament.py --skip-llm --games-per-pair 100 --seed 1 \
+  --output results/tournament-free.json
+```
+
+Drop `--skip-llm` to include the five pairings containing Agent3 or Agent4.
+Those cost money and take hours, so they default to 25 games and should be
+given a budget:
+
+```sh
+python scripts/run_tournament.py --pairs Agent3:Agent4 Agent1:Agent3 \
+  --llm-games-per-pair 25 --seed 1 \
+  --input-rate INPUT_USD_PER_MILLION --output-rate OUTPUT_USD_PER_MILLION \
+  --budget-usd 2.00 --output results/tournament-a.json
+```
+
+Results go to the `--output` JSON, with the full event log beside it under a
+`.jsonl` suffix. The file is rewritten after every game, so an interrupted run
+keeps everything it finished. `--resume` plays only the games still missing
+from an existing file; the seeds and seat order are unchanged, so a resumed
+run gives the same games an uninterrupted one would have.
+
+The event log is large, around 70 MB per 100 games, so `results/tournament*.jsonl`
+is left out of version control; the result JSON holds the summaries, and any
+run can be replayed from its seed. Only the result JSON needs sharing to
+merge a split tournament.
+
+Every game records the seat order, the seed, the winning agent, and the
+winning seat. Per pairing the summary holds wins, win rates, average scores,
+and wins by seat; across pairings it holds a win-rate matrix and standings.
+Mirror matchups are off by default; `--include-mirror` adds them, and they are
+reported but kept out of the matrix and standings, since an agent beating
+itself says nothing about the other policies. For confidence intervals and a
+seat-bias test, pass a per-pairing result list to `scripts/batch_stats.py`.
+
+A matchup that falls back to its rule-based policy for more than
+`--max-fallback-rate` of its decisions (half, by default) is recorded with
+`"valid": false`, left out of every tally, and ends that pairing. This is
+almost always an exhausted provider quota, and the games after it would
+measure the fallback policy rather than the model.
+
+#### Splitting the tournament across several API keys
+
+Running all five model pairings on one key takes roughly 8 to 15 hours and may
+run into a daily quota. Instead, each person runs some of the pairings on
+their own key, and the files are combined afterwards. Provider quota is
+granted per Google Cloud project rather than per key, so the keys have to come
+from separate projects; one key per person does that.
+
+Everyone uses the same `--seed`, the same `LLM_MODEL`, and the same game
+counts. The seat order is derived from the pairing, the seed, and the game
+count alone, so it does not matter who runs which pairing. A workable split:
+
+```sh
+# Person A
+python scripts/run_tournament.py --pairs Agent3:Agent4 Agent1:Agent3 \
+  --seed 1 --budget-usd 2.00 --output results/tournament-a.json
+# Person B
+python scripts/run_tournament.py --pairs Agent2:Agent4 \
+  --seed 1 --budget-usd 2.00 --output results/tournament-b.json
+# Person C
+python scripts/run_tournament.py --pairs Agent1:Agent4 Agent2:Agent3 \
+  --seed 1 --budget-usd 2.00 --output results/tournament-c.json
+python scripts/run_tournament.py --skip-llm --games-per-pair 100 --seed 1 \
+  --resume --output results/tournament-c.json
+```
+
+Then combine them into one tournament, with the summaries, matrix, and
+standings recomputed over every game:
+
+```sh
+python scripts/merge_tournament.py results/tournament-[abc].json \
+  --output results/tournament.json
+```
+
+The merge refuses files whose model, seed, or game count per pairing differ,
+since those games are not measuring the same thing, and it refuses two files
+that recorded the same game with different results. Its `coverage` section
+lists any pairing that is short of its target, along with why it stopped.
+
 ## LLM client setup
 
 The built-in transport uses Python's standard library, so there is no provider
@@ -374,10 +462,16 @@ LLM_MODEL=gemini-flash-latest
 LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai
 ```
 
-The current local `.env` sets `LLM_MODEL=gemini-3.1-flash-lite`. This records
-the model used for the recent Agent3 test; it is not a documented price-based
-model selection. Input and output token rates are not currently configured, so
-the test result's `estimated_cost_usd` is `null`.
+The recorded Agent3 test ran against `gemini-3.1-flash-lite`; that was the
+model in use at the time, not a documented price-based selection. The local
+`.env` now sets `LLM_MODEL=gemini-flash-latest`, which is an alias that can
+point at a different model over time. Set `LLM_MODEL` to an explicit version
+before a tournament, and use the same one on every machine: results are
+recorded with their model, and `merge_tournament.py` refuses to combine runs
+that used different ones.
+
+Input and output token rates are not set in `.env`, so `estimated_cost_usd` is
+`null` unless a script is given `--input-rate` and `--output-rate`.
 
 The client takes an explicit model name, API base URL, and optional
 per-million-token rates. The default transport posts to

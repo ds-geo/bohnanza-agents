@@ -5,3 +5,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+# Tournament event logs run to tens of megabytes per 100 games; the result
+# JSON beside them carries the summaries, and a run can be replayed by seed.
+results/tournament*.jsonl

@@ -1,0 +1,2277 @@
+{
+  "events_file": "results/tournament-free.jsonl",
+  "games_per_pair": 100,
+  "llm_games_per_pair": 25,
+  "max_fallback_rate": 0.5,
+  "model": null,
+  "pairs": {
+    "Agent1:Agent2": {
+      "games": [
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 17
+          },
+          "index": 0,
+          "scores_by_seat": [
+            8,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 1,
+          "total_turns": 78,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 19
+          },
+          "index": 1,
+          "scores_by_seat": [
+            11,
+            19
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 2,
+          "total_turns": 74,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 23
+          },
+          "index": 2,
+          "scores_by_seat": [
+            9,
+            23
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 3,
+          "total_turns": 86,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 24
+          },
+          "index": 3,
+          "scores_by_seat": [
+            24,
+            9
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 4,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 20
+          },
+          "index": 4,
+          "scores_by_seat": [
+            7,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 5,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 20
+          },
+          "index": 5,
+          "scores_by_seat": [
+            7,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 6,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 23
+          },
+          "index": 6,
+          "scores_by_seat": [
+            23,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 7,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 14
+          },
+          "index": 7,
+          "scores_by_seat": [
+            14,
+            11
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 8,
+          "total_turns": 91,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 8,
+          "scores_by_seat": [
+            8,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 9,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 19
+          },
+          "index": 9,
+          "scores_by_seat": [
+            19,
+            10
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 10,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 12,
+            "Agent2": 18
+          },
+          "index": 10,
+          "scores_by_seat": [
+            18,
+            12
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 11,
+          "total_turns": 75,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 17
+          },
+          "index": 11,
+          "scores_by_seat": [
+            8,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 12,
+          "total_turns": 86,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 17
+          },
+          "index": 12,
+          "scores_by_seat": [
+            7,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 13,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 22
+          },
+          "index": 13,
+          "scores_by_seat": [
+            22,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 14,
+          "total_turns": 88,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 21
+          },
+          "index": 14,
+          "scores_by_seat": [
+            6,
+            21
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 15,
+          "total_turns": 76,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 20
+          },
+          "index": 15,
+          "scores_by_seat": [
+            9,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 16,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 22
+          },
+          "index": 16,
+          "scores_by_seat": [
+            22,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 17,
+          "total_turns": 86,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 22
+          },
+          "index": 17,
+          "scores_by_seat": [
+            8,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 18,
+          "total_turns": 72,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 19
+          },
+          "index": 18,
+          "scores_by_seat": [
+            19,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 19,
+          "total_turns": 90,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 4,
+            "Agent2": 23
+          },
+          "index": 19,
+          "scores_by_seat": [
+            4,
+            23
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 20,
+          "total_turns": 89,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 22
+          },
+          "index": 20,
+          "scores_by_seat": [
+            6,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 21,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 21
+          },
+          "index": 21,
+          "scores_by_seat": [
+            9,
+            21
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 22,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 14,
+            "Agent2": 17
+          },
+          "index": 22,
+          "scores_by_seat": [
+            14,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 23,
+          "total_turns": 76,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 25
+          },
+          "index": 23,
+          "scores_by_seat": [
+            5,
+            25
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 24,
+          "total_turns": 78,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 22
+          },
+          "index": 24,
+          "scores_by_seat": [
+            22,
+            5
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 25,
+          "total_turns": 87,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 17
+          },
+          "index": 25,
+          "scores_by_seat": [
+            8,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 26,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 18
+          },
+          "index": 26,
+          "scores_by_seat": [
+            7,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 27,
+          "total_turns": 89,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 15,
+            "Agent2": 15
+          },
+          "index": 27,
+          "scores_by_seat": [
+            15,
+            15
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 28,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 21
+          },
+          "index": 28,
+          "scores_by_seat": [
+            5,
+            21
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 29,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 17
+          },
+          "index": 29,
+          "scores_by_seat": [
+            17,
+            10
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 30,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 22
+          },
+          "index": 30,
+          "scores_by_seat": [
+            8,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 31,
+          "total_turns": 84,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 13,
+            "Agent2": 15
+          },
+          "index": 31,
+          "scores_by_seat": [
+            13,
+            15
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 32,
+          "total_turns": 76,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 18
+          },
+          "index": 32,
+          "scores_by_seat": [
+            9,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 33,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 18
+          },
+          "index": 33,
+          "scores_by_seat": [
+            7,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 34,
+          "total_turns": 78,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 21
+          },
+          "index": 34,
+          "scores_by_seat": [
+            21,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 35,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 19
+          },
+          "index": 35,
+          "scores_by_seat": [
+            7,
+            19
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 36,
+          "total_turns": 90,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 20
+          },
+          "index": 36,
+          "scores_by_seat": [
+            20,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 37,
+          "total_turns": 78,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 22
+          },
+          "index": 37,
+          "scores_by_seat": [
+            22,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 38,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 17
+          },
+          "index": 38,
+          "scores_by_seat": [
+            17,
+            9
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 39,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 39,
+          "scores_by_seat": [
+            8,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 40,
+          "total_turns": 92,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 21
+          },
+          "index": 40,
+          "scores_by_seat": [
+            21,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 41,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 17
+          },
+          "index": 41,
+          "scores_by_seat": [
+            17,
+            5
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 42,
+          "total_turns": 94,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 27
+          },
+          "index": 42,
+          "scores_by_seat": [
+            27,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 43,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 15
+          },
+          "index": 43,
+          "scores_by_seat": [
+            15,
+            9
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 44,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 20
+          },
+          "index": 44,
+          "scores_by_seat": [
+            9,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 45,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 45,
+          "scores_by_seat": [
+            20,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 46,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 10
+          },
+          "index": 46,
+          "scores_by_seat": [
+            10,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 47,
+          "total_turns": 98,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 22
+          },
+          "index": 47,
+          "scores_by_seat": [
+            8,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 48,
+          "total_turns": 75,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 19
+          },
+          "index": 48,
+          "scores_by_seat": [
+            10,
+            19
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 49,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 20
+          },
+          "index": 49,
+          "scores_by_seat": [
+            20,
+            10
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 50,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 50,
+          "scores_by_seat": [
+            8,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 51,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 20
+          },
+          "index": 51,
+          "scores_by_seat": [
+            20,
+            11
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 52,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 52,
+          "scores_by_seat": [
+            20,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 53,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 19
+          },
+          "index": 53,
+          "scores_by_seat": [
+            19,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 54,
+          "total_turns": 87,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 18
+          },
+          "index": 54,
+          "scores_by_seat": [
+            5,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 55,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 12,
+            "Agent2": 19
+          },
+          "index": 55,
+          "scores_by_seat": [
+            19,
+            12
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 56,
+          "total_turns": 68,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 21
+          },
+          "index": 56,
+          "scores_by_seat": [
+            21,
+            5
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 57,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 16
+          },
+          "index": 57,
+          "scores_by_seat": [
+            16,
+            10
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 58,
+          "total_turns": 88,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 18
+          },
+          "index": 58,
+          "scores_by_seat": [
+            8,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 59,
+          "total_turns": 76,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 22
+          },
+          "index": 59,
+          "scores_by_seat": [
+            8,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 60,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 24
+          },
+          "index": 60,
+          "scores_by_seat": [
+            6,
+            24
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 61,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 20
+          },
+          "index": 61,
+          "scores_by_seat": [
+            7,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 62,
+          "total_turns": 75,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 20
+          },
+          "index": 62,
+          "scores_by_seat": [
+            20,
+            11
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 63,
+          "total_turns": 74,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 22
+          },
+          "index": 63,
+          "scores_by_seat": [
+            11,
+            22
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 64,
+          "total_turns": 72,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 20
+          },
+          "index": 64,
+          "scores_by_seat": [
+            20,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 65,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 18
+          },
+          "index": 65,
+          "scores_by_seat": [
+            9,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 66,
+          "total_turns": 92,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 23
+          },
+          "index": 66,
+          "scores_by_seat": [
+            23,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 67,
+          "total_turns": 87,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 17
+          },
+          "index": 67,
+          "scores_by_seat": [
+            17,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 68,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 24
+          },
+          "index": 68,
+          "scores_by_seat": [
+            8,
+            24
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 69,
+          "total_turns": 84,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 23
+          },
+          "index": 69,
+          "scores_by_seat": [
+            23,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 70,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 16
+          },
+          "index": 70,
+          "scores_by_seat": [
+            7,
+            16
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 71,
+          "total_turns": 82,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 12
+          },
+          "index": 71,
+          "scores_by_seat": [
+            8,
+            12
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 72,
+          "total_turns": 94,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 13,
+            "Agent2": 23
+          },
+          "index": 72,
+          "scores_by_seat": [
+            13,
+            23
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 73,
+          "total_turns": 70,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 21
+          },
+          "index": 73,
+          "scores_by_seat": [
+            8,
+            21
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 74,
+          "total_turns": 76,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 15
+          },
+          "index": 74,
+          "scores_by_seat": [
+            9,
+            15
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 75,
+          "total_turns": 91,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 17
+          },
+          "index": 75,
+          "scores_by_seat": [
+            8,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 76,
+          "total_turns": 87,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 23
+          },
+          "index": 76,
+          "scores_by_seat": [
+            23,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 77,
+          "total_turns": 87,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 17
+          },
+          "index": 77,
+          "scores_by_seat": [
+            17,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 78,
+          "total_turns": 86,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent2": 18
+          },
+          "index": 78,
+          "scores_by_seat": [
+            11,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 79,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 12,
+            "Agent2": 22
+          },
+          "index": 79,
+          "scores_by_seat": [
+            22,
+            12
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 80,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 16
+          },
+          "index": 80,
+          "scores_by_seat": [
+            10,
+            16
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 81,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 22
+          },
+          "index": 81,
+          "scores_by_seat": [
+            22,
+            5
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 82,
+          "total_turns": 84,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 19
+          },
+          "index": 82,
+          "scores_by_seat": [
+            19,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 83,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 21
+          },
+          "index": 83,
+          "scores_by_seat": [
+            21,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 84,
+          "total_turns": 85,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 18
+          },
+          "index": 84,
+          "scores_by_seat": [
+            6,
+            18
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 85,
+          "total_turns": 91,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 21
+          },
+          "index": 85,
+          "scores_by_seat": [
+            21,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 86,
+          "total_turns": 78,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent2": 22
+          },
+          "index": 86,
+          "scores_by_seat": [
+            22,
+            10
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 87,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 87,
+          "scores_by_seat": [
+            20,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 88,
+          "total_turns": 77,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 21
+          },
+          "index": 88,
+          "scores_by_seat": [
+            21,
+            5
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 89,
+          "total_turns": 89,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 20
+          },
+          "index": 89,
+          "scores_by_seat": [
+            20,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 90,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 19
+          },
+          "index": 90,
+          "scores_by_seat": [
+            6,
+            19
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 91,
+          "total_turns": 80,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 18
+          },
+          "index": 91,
+          "scores_by_seat": [
+            18,
+            8
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 92,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent2": 23
+          },
+          "index": 92,
+          "scores_by_seat": [
+            23,
+            9
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 93,
+          "total_turns": 73,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 20
+          },
+          "index": 93,
+          "scores_by_seat": [
+            20,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 94,
+          "total_turns": 92,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 26
+          },
+          "index": 94,
+          "scores_by_seat": [
+            26,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 95,
+          "total_turns": 79,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent2": 23
+          },
+          "index": 95,
+          "scores_by_seat": [
+            23,
+            6
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 96,
+          "total_turns": 88,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent2": 20
+          },
+          "index": 96,
+          "scores_by_seat": [
+            8,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 97,
+          "total_turns": 83,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 18
+          },
+          "index": 97,
+          "scores_by_seat": [
+            18,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 98,
+          "total_turns": 89,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent2": 17
+          },
+          "index": 98,
+          "scores_by_seat": [
+            17,
+            7
+          ],
+          "seats": [
+            "Agent2",
+            "Agent1"
+          ],
+          "seed": 99,
+          "total_turns": 81,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent2": 20
+          },
+          "index": 99,
+          "scores_by_seat": [
+            5,
+            20
+          ],
+          "seats": [
+            "Agent1",
+            "Agent2"
+          ],
+          "seed": 100,
+          "total_turns": 89,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        }
+      ],
+      "pair": [
+        "Agent1",
+        "Agent2"
+      ],
+      "stopped_reason": null,
+      "target_games": 100
+    }
+  },
+  "schema_version": 1,
+  "seed": 1,
+  "summary": {
+    "games_played": 100,
+    "incomplete_pairs": [],
+    "pairs": {
+      "Agent1:Agent2": {
+        "average_scores": {
+          "Agent1": 7.97,
+          "Agent2": 19.7
+        },
+        "average_turns": 82.28,
+        "complete": true,
+        "games_played": 100,
+        "games_recorded": 100,
+        "pair": [
+          "Agent1",
+          "Agent2"
+        ],
+        "stopped_reason": null,
+        "target_games": 100,
+        "win_rates": {
+          "Agent1": 0.0,
+          "Agent2": 1.0
+        },
+        "wins": {
+          "Agent1": 0,
+          "Agent2": 100
+        },
+        "wins_by_seat": {
+          "seat1": 50,
+          "seat2": 50
+        }
+      }
+    },
+    "standings": [
+      {
+        "agent": "Agent2",
+        "games": 100,
+        "win_rate": 1.0,
+        "wins": 100
+      },
+      {
+        "agent": "Agent1",
+        "games": 100,
+        "win_rate": 0.0,
+        "wins": 0
+      }
+    ],
+    "win_matrix": {
+      "Agent1": {
+        "Agent2": 0.0
+      },
+      "Agent2": {
+        "Agent1": 1.0
+      }
+    }
+  }
+}
