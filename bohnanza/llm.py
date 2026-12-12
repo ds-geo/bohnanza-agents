@@ -63,6 +63,7 @@ class LLMConfig:
     timeout_seconds: float = 30.0
     max_retries: int = 2
     retry_backoff_seconds: float = 0.5
+    min_request_interval_seconds: float = 0.0
     max_output_tokens: int | None = None
     input_cost_per_million_tokens: float | None = None
     output_cost_per_million_tokens: float | None = None
@@ -82,6 +83,11 @@ class LLMConfig:
                     f"Missing LLM config: set the {env_name} environment variable"
                 )
             values[field_name] = value
+        interval = os.environ.get("LLM_REQUEST_INTERVAL_SECONDS") or _dotenv_value(
+            "LLM_REQUEST_INTERVAL_SECONDS"
+        )
+        if interval:
+            values["min_request_interval_seconds"] = interval
         return cls(**values, **overrides)
 
     def __post_init__(self) -> None:
@@ -97,6 +103,8 @@ class LLMConfig:
             raise ValueError("max_retries cannot be negative")
         if self.retry_backoff_seconds < 0:
             raise ValueError("retry_backoff_seconds cannot be negative")
+        if self.min_request_interval_seconds < 0:
+            raise ValueError("min_request_interval_seconds cannot be negative")
         if self.max_output_tokens is not None and self.max_output_tokens <= 0:
             raise ValueError("max_output_tokens must be positive")
         for rate in (
@@ -336,6 +344,7 @@ class LLMClient:
             )
         )
         self._sleep = sleep
+        self._last_request_at: float | None = None
         self.calls = 0
         self.failed_calls = 0
         self.total_input_tokens = 0
@@ -357,6 +366,12 @@ class LLMClient:
         while True:
             attempts += 1
             try:
+                if self._last_request_at is not None:
+                    interval = self.config.min_request_interval_seconds
+                    wait = interval - (time.monotonic() - self._last_request_at)
+                    if wait > 0:
+                        self._sleep(wait)
+                self._last_request_at = time.monotonic()
                 response = self.transport.complete(
                     prompt,
                     model=self.config.model,
