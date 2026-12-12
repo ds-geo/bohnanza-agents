@@ -386,8 +386,22 @@ winning seat. Per pairing the summary holds wins, win rates, average scores,
 and wins by seat; across pairings it holds a win-rate matrix and standings.
 Mirror matchups are off by default; `--include-mirror` adds them, and they are
 reported but kept out of the matrix and standings, since an agent beating
-itself says nothing about the other policies. For confidence intervals and a
-seat-bias test, pass a per-pairing result list to `scripts/batch_stats.py`.
+itself says nothing about the other policies.
+
+### Batch statistics
+
+`scripts/batch_stats.py` reports per-label win rates and mean scores with 95%
+intervals, plus seat effects: the seat-1 win rate and the paired seat1-minus-
+seat2 score difference, each with an interval, so a small batch does not get
+over-read as evidence of a seat advantage. It reads batch summaries from
+`summarize_batch.py`/`run_llm_batch.py` and tournament files from
+`run_tournament.py` (games marked invalid are skipped; `--pair` limits a
+tournament file to one pairing):
+
+```sh
+python scripts/batch_stats.py results/agent1-vs-agent2.json
+python scripts/batch_stats.py results/tournament-free.json --pair Agent1:Agent2
+```
 
 A matchup that falls back to its rule-based policy for more than
 `--max-fallback-rate` of its decisions (half, by default) is recorded with

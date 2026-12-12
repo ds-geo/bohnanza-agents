@@ -3,13 +3,19 @@
 
 Reads one or more batch summary files produced by ``summarize_batch.py``
 or ``run_llm_batch.py`` (each with a ``results`` list of per-game
-``winner``/``final_scores`` entries) and reports, per file:
+``winner``/``final_scores`` entries), or tournament files produced by
+``run_tournament.py`` (a ``pairs`` map of per-pairing game lists), and
+reports, per file or per pairing:
 
 - each seat label's win rate with a Wilson 95% interval
 - each seat label's mean final score with a 95% interval
 - seat effects: seat-1 win rate, and the paired seat1 - seat2 score
   difference, each with 95% intervals, so a small batch does not get
   over-read as evidence of a seat advantage
+
+Tournament games marked ``"valid": false`` (mostly quota-fallback games)
+are skipped. ``--pair NAME`` restricts a tournament file to one pairing,
+e.g. ``--pair Agent2:Agent4``.
 """
 
 from __future__ import annotations
@@ -46,9 +52,30 @@ def _seat_of(label: str, ordered: list[str]) -> int:
     return ordered.index(label) + 1 if label in ordered else -1
 
 
-def report(path: Path) -> dict:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    results = data.get("results") or []
+def _normalized_games(data: dict, pair: str | None = None) -> list[tuple]:
+    """Yield ``(labels, final_scores, winner)`` tuples from either file format."""
+    if "pairs" in data:
+        out = []
+        for pair_name, entry in (data.get("pairs") or {}).items():
+            if pair and pair_name != pair:
+                continue
+            for game in entry.get("games") or []:
+                if not game.get("valid", True):
+                    continue
+                seats = list(game.get("seats") or [])
+                final = dict(zip(seats, game.get("scores_by_seat") or []))
+                out.append((seats, final, game.get("winner_agent")))
+        return out
+    return [
+        (list((game.get("final_scores") or {}).keys()),
+         game.get("final_scores") or {},
+         game.get("winner"))
+        for game in data.get("results") or []
+    ]
+
+
+def _stats(games_list: list[tuple], matchup) -> dict:
+    results = games_list
     games = len(results)
 
     labels: list[str] = []
@@ -58,9 +85,7 @@ def report(path: Path) -> dict:
     scores: dict[str, list[float]] = {}
     seat_scores: list[list[float]] = [[], []]
 
-    for game in results:
-        final = game.get("final_scores") or {}
-        ordered = list(final.keys())
+    for ordered, final, winner in results:
         for label in ordered:
             if label not in scores:
                 labels.append(label)
@@ -68,7 +93,6 @@ def report(path: Path) -> dict:
                 wins[label] = 0
         for label, score in final.items():
             scores[label].append(score)
-        winner = game.get("winner")
         if winner in wins:
             wins[winner] += 1
         seat = _seat_of(winner, ordered)
@@ -95,8 +119,7 @@ def report(path: Path) -> dict:
     seat1_lo, seat1_hi = wilson(seat1_wins, seat_games)
     diff_lo, diff_hi = mean_ci(score_diffs)
     return {
-        "file": str(path),
-        "matchup": data.get("matchup"),
+        "matchup": matchup,
         "games": games,
         "per_label": per_label,
         "seat_effects": {
@@ -113,11 +136,32 @@ def report(path: Path) -> dict:
     }
 
 
+def report(path: Path, pair: str | None = None) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = {"file": str(path)}
+    if "pairs" in data:
+        pair_names = [
+            name for name in data.get("pairs") or {}
+            if not pair or name == pair
+        ]
+        out["pairs"] = {
+            name: _stats(
+                _normalized_games({"pairs": {name: data["pairs"][name]}}, pair),
+                list(name.split(":")),
+            )
+            for name in pair_names
+        }
+        return out
+    return {**out, **_stats(_normalized_games(data), data.get("matchup"))}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("summaries", nargs="+", type=Path)
+    parser.add_argument("--pair", default=None,
+                        help="Tournament files only: report just this pairing")
     args = parser.parse_args()
-    reports = [report(path) for path in args.summaries]
+    reports = [report(path, pair=args.pair) for path in args.summaries]
     print(json.dumps(reports[0] if len(reports) == 1 else reports,
                    indent=2, sort_keys=True))
 
