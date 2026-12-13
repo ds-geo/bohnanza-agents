@@ -302,6 +302,7 @@ def make_client(args: argparse.Namespace) -> LLMClient:
     budget = None
     if args.budget_usd is not None or args.budget_calls is not None:
         budget = LLMBudget(max_cost_usd=args.budget_usd, max_calls=args.budget_calls)
+    interval = setting("LLM_REQUEST_INTERVAL_SECONDS")
     try:
         return LLMClient(
             LLMConfig(
@@ -309,6 +310,7 @@ def make_client(args: argparse.Namespace) -> LLMClient:
                 base_url=base_url,
                 input_cost_per_million_tokens=args.input_rate,
                 output_cost_per_million_tokens=args.output_rate,
+                min_request_interval_seconds=float(interval) if interval else 0.0,
             ),
             budget=budget,
         )

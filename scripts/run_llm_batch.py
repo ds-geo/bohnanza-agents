@@ -89,12 +89,14 @@ def main() -> None:
         budget = LLMBudget(
             max_cost_usd=args.budget_usd, max_calls=args.budget_calls
         )
+    interval = _setting("LLM_REQUEST_INTERVAL_SECONDS")
     client = LLMClient(
         LLMConfig(
             model=args.model,
             base_url=args.base_url,
             input_cost_per_million_tokens=args.input_rate,
             output_cost_per_million_tokens=args.output_rate,
+            min_request_interval_seconds=float(interval) if interval else 0.0,
         ),
         budget=budget,
     )
