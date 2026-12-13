@@ -1,0 +1,260 @@
+{
+  "file": "results/tournament-merged.json",
+  "pairs": {
+    "Agent1:Agent3": {
+      "games": 25,
+      "matchup": [
+        "Agent1",
+        "Agent3"
+      ],
+      "per_label": {
+        "Agent1": {
+          "mean_score": 7.8,
+          "mean_score_ci95": [
+            6.960778138193878,
+            8.63922186180612
+          ],
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.13319649395317873
+          ],
+          "wins": 0
+        },
+        "Agent3": {
+          "mean_score": 20.8,
+          "mean_score_ci95": [
+            19.839800020828996,
+            21.760199979171006
+          ],
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.8668035060468213,
+            1.0
+          ],
+          "wins": 25
+        }
+      },
+      "seat_effects": {
+        "mean_score_diff_seat1_minus_seat2": 1.72,
+        "note": "seat is confounded with policy unless seats were randomized",
+        "score_diff_ci95": [
+          -3.6112,
+          7.0512
+        ],
+        "seat1_win_rate": 0.52,
+        "seat1_win_rate_ci95": [
+          0.334982179531473,
+          0.6996899607103998
+        ],
+        "seat1_wins": 13,
+        "seat2_wins": 12,
+        "seat_asymmetry_significant": false
+      }
+    },
+    "Agent1:Agent4": {
+      "games": 25,
+      "matchup": [
+        "Agent1",
+        "Agent4"
+      ],
+      "per_label": {
+        "Agent1": {
+          "mean_score": 8.08,
+          "mean_score_ci95": [
+            7.264614872182067,
+            8.895385127817933
+          ],
+          "win_rate": 0.08,
+          "win_rate_ci95": [
+            0.02221993369109193,
+            0.24966512122957818
+          ],
+          "wins": 2
+        },
+        "Agent4": {
+          "mean_score": 13.24,
+          "mean_score_ci95": [
+            12.170766554956309,
+            14.309233445043692
+          ],
+          "win_rate": 0.92,
+          "win_rate_ci95": [
+            0.7503348787704218,
+            0.977780066308908
+          ],
+          "wins": 23
+        }
+      },
+      "seat_effects": {
+        "mean_score_diff_seat1_minus_seat2": -0.04,
+        "note": "seat is confounded with policy unless seats were randomized",
+        "score_diff_ci95": [
+          -2.4971240424528833,
+          2.4171240424528833
+        ],
+        "seat1_win_rate": 0.48,
+        "seat1_win_rate_ci95": [
+          0.30031003928960015,
+          0.6650178204685269
+        ],
+        "seat1_wins": 12,
+        "seat2_wins": 13,
+        "seat_asymmetry_significant": false
+      }
+    },
+    "Agent2:Agent3": {
+      "games": 25,
+      "matchup": [
+        "Agent2",
+        "Agent3"
+      ],
+      "per_label": {
+        "Agent2": {
+          "mean_score": 33.28,
+          "mean_score_ci95": [
+            31.65773241829017,
+            34.902267581709836
+          ],
+          "win_rate": 0.52,
+          "win_rate_ci95": [
+            0.334982179531473,
+            0.6996899607103998
+          ],
+          "wins": 13
+        },
+        "Agent3": {
+          "mean_score": 32.68,
+          "mean_score_ci95": [
+            31.150362622492942,
+            34.20963737750706
+          ],
+          "win_rate": 0.48,
+          "win_rate_ci95": [
+            0.30031003928960015,
+            0.6650178204685269
+          ],
+          "wins": 12
+        }
+      },
+      "seat_effects": {
+        "mean_score_diff_seat1_minus_seat2": -0.6,
+        "note": "seat is confounded with policy unless seats were randomized",
+        "score_diff_ci95": [
+          -3.02702561447821,
+          1.82702561447821
+        ],
+        "seat1_win_rate": 0.4,
+        "seat1_win_rate_ci95": [
+          0.23403057664190918,
+          0.5926087221487266
+        ],
+        "seat1_wins": 10,
+        "seat2_wins": 15,
+        "seat_asymmetry_significant": false
+      }
+    },
+    "Agent2:Agent4": {
+      "games": 25,
+      "matchup": [
+        "Agent2",
+        "Agent4"
+      ],
+      "per_label": {
+        "Agent2": {
+          "mean_score": 36.56,
+          "mean_score_ci95": [
+            35.38901960164428,
+            37.730980398355726
+          ],
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.8668035060468213,
+            1.0
+          ],
+          "wins": 25
+        },
+        "Agent4": {
+          "mean_score": 21.28,
+          "mean_score_ci95": [
+            19.93858081123014,
+            22.621419188769863
+          ],
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.13319649395317873
+          ],
+          "wins": 0
+        }
+      },
+      "seat_effects": {
+        "mean_score_diff_seat1_minus_seat2": -0.16,
+        "note": "seat is confounded with policy unless seats were randomized",
+        "score_diff_ci95": [
+          -6.600899183602655,
+          6.280899183602655
+        ],
+        "seat1_win_rate": 0.48,
+        "seat1_win_rate_ci95": [
+          0.30031003928960015,
+          0.6650178204685269
+        ],
+        "seat1_wins": 12,
+        "seat2_wins": 13,
+        "seat_asymmetry_significant": false
+      }
+    },
+    "Agent3:Agent4": {
+      "games": 9,
+      "matchup": [
+        "Agent3",
+        "Agent4"
+      ],
+      "per_label": {
+        "Agent3": {
+          "mean_score": 57.55555555555556,
+          "mean_score_ci95": [
+            51.01315444085164,
+            64.09795667025946
+          ],
+          "win_rate": 1.0,
+          "win_rate_ci95": [
+            0.7008472464490407,
+            1.0
+          ],
+          "wins": 9
+        },
+        "Agent4": {
+          "mean_score": 42,
+          "mean_score_ci95": [
+            38.31865362793568,
+            45.68134637206432
+          ],
+          "win_rate": 0.0,
+          "win_rate_ci95": [
+            0.0,
+            0.2991527535509594
+          ],
+          "wins": 0
+        }
+      },
+      "seat_effects": {
+        "mean_score_diff_seat1_minus_seat2": -6.666666666666667,
+        "note": "seat is confounded with policy unless seats were randomized",
+        "score_diff_ci95": [
+          -18.553024860458034,
+          5.2196915271246995
+        ],
+        "seat1_win_rate": 0.3333333333333333,
+        "seat1_win_rate_ci95": [
+          0.12058159868274293,
+          0.6458026525009102
+        ],
+        "seat1_wins": 3,
+        "seat2_wins": 6,
+        "seat_asymmetry_significant": false
+      }
+    }
+  }
+}

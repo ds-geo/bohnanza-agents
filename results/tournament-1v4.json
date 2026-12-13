@@ -1,0 +1,877 @@
+{
+  "events_file": "results/tournament-1v4.jsonl",
+  "games_per_pair": 100,
+  "llm_games_per_pair": 25,
+  "max_fallback_rate": 0.5,
+  "model": "gemini-3.1-flash-lite",
+  "pairs": {
+    "Agent1:Agent4": {
+      "games": [
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 15
+          },
+          "index": 0,
+          "input_tokens": 213606,
+          "invalid_offers": 0,
+          "llm_calls": 342,
+          "llm_decisions": 342,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5194,
+          "scores_by_seat": [
+            15,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 1,
+          "total_turns": 86,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0029850746268656717,
+          "final_scores": {
+            "Agent1": 11,
+            "Agent4": 13
+          },
+          "index": 1,
+          "input_tokens": 206480,
+          "invalid_offers": 0,
+          "llm_calls": 334,
+          "llm_decisions": 334,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 1,
+          "output_tokens": 4733,
+          "scores_by_seat": [
+            11,
+            13
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 2,
+          "total_turns": 85,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent4": 13
+          },
+          "index": 2,
+          "input_tokens": 244164,
+          "invalid_offers": 0,
+          "llm_calls": 378,
+          "llm_decisions": 378,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5404,
+          "scores_by_seat": [
+            7,
+            13
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 3,
+          "total_turns": 96,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent4": 9
+          },
+          "index": 3,
+          "input_tokens": 271607,
+          "invalid_offers": 0,
+          "llm_calls": 420,
+          "llm_decisions": 420,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5903,
+          "scores_by_seat": [
+            9,
+            10
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 4,
+          "total_turns": 101,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent1",
+          "winner_agent": "Agent1",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent4": 14
+          },
+          "index": 4,
+          "input_tokens": 223751,
+          "invalid_offers": 0,
+          "llm_calls": 352,
+          "llm_decisions": 352,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5180,
+          "scores_by_seat": [
+            6,
+            14
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 5,
+          "total_turns": 90,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 16
+          },
+          "index": 5,
+          "input_tokens": 212711,
+          "invalid_offers": 0,
+          "llm_calls": 332,
+          "llm_decisions": 332,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5266,
+          "scores_by_seat": [
+            16,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 6,
+          "total_turns": 85,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent4": 13
+          },
+          "index": 6,
+          "input_tokens": 212801,
+          "invalid_offers": 0,
+          "llm_calls": 339,
+          "llm_decisions": 339,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5051,
+          "scores_by_seat": [
+            10,
+            13
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 7,
+          "total_turns": 87,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 10
+          },
+          "index": 7,
+          "input_tokens": 258362,
+          "invalid_offers": 0,
+          "llm_calls": 400,
+          "llm_decisions": 400,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5559,
+          "scores_by_seat": [
+            10,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 8,
+          "total_turns": 99,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 15
+          },
+          "index": 8,
+          "input_tokens": 200011,
+          "invalid_offers": 0,
+          "llm_calls": 328,
+          "llm_decisions": 328,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4537,
+          "scores_by_seat": [
+            8,
+            15
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 9,
+          "total_turns": 82,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 12
+          },
+          "index": 9,
+          "input_tokens": 259463,
+          "invalid_offers": 0,
+          "llm_calls": 401,
+          "llm_decisions": 401,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5694,
+          "scores_by_seat": [
+            8,
+            12
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 10,
+          "total_turns": 100,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 16
+          },
+          "index": 10,
+          "input_tokens": 195025,
+          "invalid_offers": 0,
+          "llm_calls": 319,
+          "llm_decisions": 319,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4830,
+          "scores_by_seat": [
+            16,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 11,
+          "total_turns": 79,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 7,
+            "Agent4": 8
+          },
+          "index": 11,
+          "input_tokens": 248259,
+          "invalid_offers": 0,
+          "llm_calls": 393,
+          "llm_decisions": 393,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5626,
+          "scores_by_seat": [
+            8,
+            7
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 12,
+          "total_turns": 95,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 12
+          },
+          "index": 12,
+          "input_tokens": 224294,
+          "invalid_offers": 0,
+          "llm_calls": 356,
+          "llm_decisions": 356,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5148,
+          "scores_by_seat": [
+            12,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 13,
+          "total_turns": 90,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 10,
+            "Agent4": 19
+          },
+          "index": 13,
+          "input_tokens": 188484,
+          "invalid_offers": 0,
+          "llm_calls": 302,
+          "llm_decisions": 302,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4422,
+          "scores_by_seat": [
+            10,
+            19
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 14,
+          "total_turns": 80,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 12,
+            "Agent4": 13
+          },
+          "index": 14,
+          "input_tokens": 207738,
+          "invalid_offers": 0,
+          "llm_calls": 331,
+          "llm_decisions": 331,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5224,
+          "scores_by_seat": [
+            12,
+            13
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 15,
+          "total_turns": 84,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 17
+          },
+          "index": 15,
+          "input_tokens": 204345,
+          "invalid_offers": 0,
+          "llm_calls": 323,
+          "llm_decisions": 323,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4778,
+          "scores_by_seat": [
+            8,
+            17
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 16,
+          "total_turns": 84,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 13,
+            "Agent4": 10
+          },
+          "index": 16,
+          "input_tokens": 227036,
+          "invalid_offers": 0,
+          "llm_calls": 364,
+          "llm_decisions": 364,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5251,
+          "scores_by_seat": [
+            13,
+            10
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 17,
+          "total_turns": 90,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent1",
+          "winner_agent": "Agent1",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 9,
+            "Agent4": 14
+          },
+          "index": 17,
+          "input_tokens": 195860,
+          "invalid_offers": 0,
+          "llm_calls": 314,
+          "llm_decisions": 314,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4824,
+          "scores_by_seat": [
+            9,
+            14
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 18,
+          "total_turns": 81,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent4": 15
+          },
+          "index": 18,
+          "input_tokens": 215148,
+          "invalid_offers": 0,
+          "llm_calls": 345,
+          "llm_decisions": 345,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4913,
+          "scores_by_seat": [
+            15,
+            6
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 19,
+          "total_turns": 86,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 15
+          },
+          "index": 19,
+          "input_tokens": 235205,
+          "invalid_offers": 0,
+          "llm_calls": 366,
+          "llm_decisions": 366,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5112,
+          "scores_by_seat": [
+            15,
+            8
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 20,
+          "total_turns": 94,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent4": 12
+          },
+          "index": 20,
+          "input_tokens": 256877,
+          "invalid_offers": 0,
+          "llm_calls": 389,
+          "llm_decisions": 389,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5884,
+          "scores_by_seat": [
+            12,
+            5
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 21,
+          "total_turns": 100,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 8,
+            "Agent4": 14
+          },
+          "index": 21,
+          "input_tokens": 223405,
+          "invalid_offers": 0,
+          "llm_calls": 351,
+          "llm_decisions": 351,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5419,
+          "scores_by_seat": [
+            8,
+            14
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 22,
+          "total_turns": 88,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 6,
+            "Agent4": 15
+          },
+          "index": 22,
+          "input_tokens": 201713,
+          "invalid_offers": 0,
+          "llm_calls": 331,
+          "llm_decisions": 331,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 4693,
+          "scores_by_seat": [
+            15,
+            6
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 23,
+          "total_turns": 82,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent4": 8
+          },
+          "index": 23,
+          "input_tokens": 267978,
+          "invalid_offers": 0,
+          "llm_calls": 414,
+          "llm_decisions": 414,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 6126,
+          "scores_by_seat": [
+            8,
+            5
+          ],
+          "seats": [
+            "Agent4",
+            "Agent1"
+          ],
+          "seed": 24,
+          "total_turns": 102,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.0,
+          "final_scores": {
+            "Agent1": 5,
+            "Agent4": 13
+          },
+          "index": 24,
+          "input_tokens": 259561,
+          "invalid_offers": 0,
+          "llm_calls": 401,
+          "llm_decisions": 401,
+          "llm_failed_calls": 0,
+          "llm_fallbacks": 0,
+          "output_tokens": 5608,
+          "scores_by_seat": [
+            5,
+            13
+          ],
+          "seats": [
+            "Agent1",
+            "Agent4"
+          ],
+          "seed": 25,
+          "total_turns": 100,
+          "trades_accepted": 0,
+          "valid": true,
+          "winner": "Agent4",
+          "winner_agent": "Agent4",
+          "winner_seat": 1
+        }
+      ],
+      "pair": [
+        "Agent1",
+        "Agent4"
+      ],
+      "stopped_reason": null,
+      "target_games": 25
+    }
+  },
+  "schema_version": 1,
+  "seed": 1,
+  "summary": {
+    "games_played": 25,
+    "incomplete_pairs": [],
+    "pairs": {
+      "Agent1:Agent4": {
+        "average_scores": {
+          "Agent1": 8.08,
+          "Agent4": 13.24
+        },
+        "average_turns": 89.84,
+        "complete": true,
+        "games_played": 25,
+        "games_recorded": 25,
+        "pair": [
+          "Agent1",
+          "Agent4"
+        ],
+        "stopped_reason": null,
+        "target_games": 25,
+        "win_rates": {
+          "Agent1": 0.08,
+          "Agent4": 0.92
+        },
+        "wins": {
+          "Agent1": 2,
+          "Agent4": 23
+        },
+        "wins_by_seat": {
+          "seat1": 12,
+          "seat2": 13
+        }
+      }
+    },
+    "standings": [
+      {
+        "agent": "Agent4",
+        "games": 25,
+        "win_rate": 0.92,
+        "wins": 23
+      },
+      {
+        "agent": "Agent1",
+        "games": 25,
+        "win_rate": 0.08,
+        "wins": 2
+      }
+    ],
+    "win_matrix": {
+      "Agent1": {
+        "Agent4": 0.08
+      },
+      "Agent4": {
+        "Agent1": 0.92
+      }
+    }
+  }
+}
