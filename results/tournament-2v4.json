@@ -1,0 +1,143 @@
+{
+  "events_file": "results/tournament-2v4.jsonl",
+  "games_per_pair": 100,
+  "llm_games_per_pair": 2,
+  "max_fallback_rate": 0.5,
+  "model": "gemini-3.1-flash-lite",
+  "pairs": {
+    "Agent2:Agent4": {
+      "games": [
+        {
+          "deck_exhaustions": 4,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.2159090909090909,
+          "final_scores": {
+            "Agent2": 33,
+            "Agent4": 18
+          },
+          "index": 0,
+          "input_tokens": 257837,
+          "invalid_offers": 0,
+          "llm_calls": 414,
+          "llm_decisions": 414,
+          "llm_failed_calls": 1,
+          "llm_fallbacks": 114,
+          "output_tokens": 5820,
+          "scores_by_seat": [
+            33,
+            18
+          ],
+          "seats": [
+            "Agent2",
+            "Agent4"
+          ],
+          "seed": 1,
+          "total_turns": 125,
+          "trades_accepted": 52,
+          "valid": true,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 0
+        },
+        {
+          "deck_exhaustions": 3,
+          "estimated_cost_usd": null,
+          "fallback_rate": 0.9969325153374233,
+          "final_scores": {
+            "Agent2": 19,
+            "Agent4": 11
+          },
+          "index": 1,
+          "input_tokens": 203,
+          "invalid_offers": 0,
+          "llm_calls": 1,
+          "llm_decisions": 1,
+          "llm_failed_calls": 1,
+          "llm_fallbacks": 325,
+          "output_tokens": 6,
+          "scores_by_seat": [
+            11,
+            19
+          ],
+          "seats": [
+            "Agent4",
+            "Agent2"
+          ],
+          "seed": 2,
+          "total_turns": 74,
+          "trades_accepted": 0,
+          "valid": false,
+          "winner": "Agent2",
+          "winner_agent": "Agent2",
+          "winner_seat": 1
+        }
+      ],
+      "pair": [
+        "Agent2",
+        "Agent4"
+      ],
+      "stopped_reason": "game 1 fell back to the rule-based policy for 100% of its decisions; the provider is probably out of quota",
+      "target_games": 2
+    }
+  },
+  "schema_version": 1,
+  "seed": 1,
+  "summary": {
+    "games_played": 1,
+    "incomplete_pairs": [
+      "Agent2:Agent4"
+    ],
+    "pairs": {
+      "Agent2:Agent4": {
+        "average_scores": {
+          "Agent2": 33.0,
+          "Agent4": 18.0
+        },
+        "average_turns": 125.0,
+        "complete": false,
+        "games_played": 1,
+        "games_recorded": 2,
+        "pair": [
+          "Agent2",
+          "Agent4"
+        ],
+        "stopped_reason": "game 1 fell back to the rule-based policy for 100% of its decisions; the provider is probably out of quota",
+        "target_games": 2,
+        "win_rates": {
+          "Agent2": 1.0,
+          "Agent4": 0.0
+        },
+        "wins": {
+          "Agent2": 1,
+          "Agent4": 0
+        },
+        "wins_by_seat": {
+          "seat1": 1,
+          "seat2": 0
+        }
+      }
+    },
+    "standings": [
+      {
+        "agent": "Agent2",
+        "games": 1,
+        "win_rate": 1.0,
+        "wins": 1
+      },
+      {
+        "agent": "Agent4",
+        "games": 1,
+        "win_rate": 0.0,
+        "wins": 0
+      }
+    ],
+    "win_matrix": {
+      "Agent2": {
+        "Agent4": 1.0
+      },
+      "Agent4": {
+        "Agent2": 0.0
+      }
+    }
+  }
+}
